@@ -62,12 +62,12 @@ export default function ChannelPage() {
     return (
       <AppLayout>
         <div className="max-w-6xl mx-auto">
-          <div className="h-48 skeleton rounded-xl mb-4" />
+          <div className="h-40 skeleton rounded-lg mb-4" />
           <div className="flex gap-4 mb-8">
-            <div className="w-24 h-24 rounded-full skeleton" />
+            <div className="w-16 h-16 rounded-md skeleton" />
             <div className="flex-1 space-y-2 pt-2">
-              <div className="h-6 skeleton rounded w-48" />
-              <div className="h-4 skeleton rounded w-32" />
+              <div className="h-5 skeleton rounded w-40" />
+              <div className="h-3.5 skeleton rounded w-28" />
             </div>
           </div>
         </div>
@@ -79,7 +79,7 @@ export default function ChannelPage() {
     return (
       <AppLayout>
         <div className="text-center py-24">
-          <h2 className="text-2xl font-bold text-gray-900 dark:text-white">Channel not found</h2>
+          <h2 className="text-base font-semibold text-zinc-400 tracking-tight">Channel not found</h2>
         </div>
       </AppLayout>
     );
@@ -89,19 +89,25 @@ export default function ChannelPage() {
     <AppLayout>
       <div className="max-w-6xl mx-auto">
         <div
-          className="h-48 md:h-64 rounded-2xl mb-0 relative overflow-hidden"
+          className="h-36 md:h-48 rounded-lg mb-0 relative overflow-hidden border border-zinc-800/60"
           style={{
             background: channel.banner
               ? `url(${channel.banner}) center/cover no-repeat`
-              : "linear-gradient(135deg, #6366f1 0%, #8b5cf6 50%, #ec4899 100%)",
+              : undefined,
+            backgroundColor: channel.banner ? undefined : "#18181b",
           }}
         >
-          <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent" />
+          {!channel.banner && (
+            <div className="absolute inset-0 flex items-end">
+              <div className="w-full h-px bg-zinc-800/80" />
+            </div>
+          )}
+          <div className="absolute inset-0 bg-gradient-to-t from-zinc-950/80 to-transparent" />
         </div>
 
-        <div className="relative -mt-12 px-4 pb-6">
+        <div className="relative -mt-8 px-4 pb-6">
           <div className="flex flex-col sm:flex-row items-start sm:items-end gap-4 mb-6">
-            <div className="w-24 h-24 rounded-full border-4 border-white dark:border-gray-950 bg-gradient-to-br from-indigo-500 to-purple-600 flex items-center justify-center text-white font-bold text-3xl overflow-hidden shadow-xl">
+            <div className="w-16 h-16 rounded-md border-2 border-zinc-950 bg-zinc-800 flex items-center justify-center text-white font-bold text-2xl overflow-hidden shadow-lg shrink-0">
               {channel.avatar ? (
                 <img src={channel.avatar} alt="" className="w-full h-full object-cover" />
               ) : (
@@ -110,63 +116,63 @@ export default function ChannelPage() {
             </div>
             <div className="flex-1">
               <div className="flex items-center gap-2">
-                <h1 className="text-2xl md:text-3xl font-bold text-gray-900 dark:text-white">{channel.displayName}</h1>
-                {channel.isVerified && <CheckCircle className="w-6 h-6 text-indigo-500" />}
+                <h1 className="text-lg font-semibold text-zinc-100 tracking-tight">{channel.displayName}</h1>
+                {channel.isVerified && <CheckCircle className="w-4 h-4 text-indigo-500" />}
               </div>
-              <p className="text-gray-500 dark:text-gray-400">@{channel.username}</p>
-              <div className="flex items-center gap-4 text-sm text-gray-500 dark:text-gray-400 mt-1">
-                <span className="font-semibold text-gray-900 dark:text-white">{formatSubscribers(channel._count.subscribers)}</span> subscribers
-                <span>·</span>
-                <span className="font-semibold text-gray-900 dark:text-white">{channel._count.videos}</span> videos
-                <span>·</span>
-                <span className="flex items-center gap-1"><Calendar className="w-3.5 h-3.5" /> Joined {timeAgo(channel.createdAt)}</span>
+              <p className="text-zinc-600 text-xs">@{channel.username}</p>
+              <div className="flex items-center gap-3 text-[11px] text-zinc-600 mt-1">
+                <span><span className="text-zinc-300 font-semibold">{formatSubscribers(channel._count.subscribers)}</span> subscribers</span>
+                <span className="text-zinc-800">·</span>
+                <span><span className="text-zinc-300 font-semibold">{channel._count.videos}</span> videos</span>
+                <span className="text-zinc-800">·</span>
+                <span className="flex items-center gap-1"><Calendar className="w-3 h-3" /> Joined {timeAgo(channel.createdAt)}</span>
               </div>
             </div>
             {user?.username !== username && (
               <button
                 onClick={handleSubscribe}
-                className={`flex items-center gap-2 px-6 py-3 rounded-full font-semibold transition-all ${
+                className={`flex items-center gap-1.5 px-4 py-1.5 rounded-md text-xs font-semibold tracking-wide transition-colors shrink-0 ${
                   isSubscribed
-                    ? "bg-gray-200 dark:bg-white/20 text-gray-700 dark:text-gray-200 hover:bg-red-100 dark:hover:bg-red-500/20 hover:text-red-600"
-                    : "bg-indigo-600 hover:bg-indigo-700 text-white shadow-lg shadow-indigo-500/25"
+                    ? "bg-zinc-800 text-zinc-400 hover:bg-zinc-700 border border-zinc-700"
+                    : "bg-indigo-600 hover:bg-indigo-500 text-white"
                 }`}
               >
-                <Bell className="w-4 h-4" />
+                <Bell className="w-3.5 h-3.5" />
                 {isSubscribed ? "Subscribed" : "Subscribe"}
               </button>
             )}
           </div>
 
           {channel.bio && (
-            <p className="text-gray-600 dark:text-gray-400 text-sm mb-6 max-w-2xl">{channel.bio}</p>
+            <p className="text-zinc-500 text-sm mb-6 max-w-2xl leading-relaxed">{channel.bio}</p>
           )}
 
-          <div className="flex gap-1 border-b border-gray-200 dark:border-white/10 mb-6">
-            {[
-              { key: "videos", label: "Videos", icon: Film },
-            ].map(({ key, label, icon: Icon }) => (
+          <div className="flex gap-0 border-b border-zinc-800/60 mb-8">
+            {[{ key: "videos", label: "Videos", icon: Film }].map(({ key, label, icon: Icon }) => (
               <button
                 key={key}
                 onClick={() => setTab(key)}
-                className={`flex items-center gap-2 px-5 py-3 text-sm font-medium border-b-2 transition-colors ${
+                className={`flex items-center gap-2 px-4 py-2.5 text-xs font-medium tracking-wide border-b-2 transition-colors ${
                   tab === key
-                    ? "border-indigo-500 text-indigo-600 dark:text-indigo-400"
-                    : "border-transparent text-gray-500 hover:text-gray-900 dark:hover:text-white"
+                    ? "border-indigo-500 text-zinc-100"
+                    : "border-transparent text-zinc-600 hover:text-zinc-300"
                 }`}
               >
-                <Icon className="w-4 h-4" />
+                <Icon className="w-3.5 h-3.5" />
                 {label}
               </button>
             ))}
           </div>
 
           {videos.length === 0 ? (
-            <div className="text-center py-16">
-              <Film className="w-12 h-12 text-gray-300 dark:text-gray-600 mx-auto mb-4" />
-              <h3 className="text-lg font-semibold text-gray-500 dark:text-gray-400">No videos yet</h3>
+            <div className="flex flex-col items-center justify-center py-20 text-center">
+              <div className="w-12 h-12 rounded-lg bg-zinc-900 border border-zinc-800/60 flex items-center justify-center mb-4">
+                <Film className="w-5 h-5 text-zinc-700" />
+              </div>
+              <h3 className="text-sm font-semibold text-zinc-500 tracking-tight">No videos yet</h3>
             </div>
           ) : (
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5">
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
               {videos.map((video) => (
                 <VideoCard key={video.id} video={video} showChannel={false} />
               ))}

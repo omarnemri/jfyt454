@@ -5,7 +5,7 @@ import { useSearchParams } from "next/navigation";
 import { AppLayout } from "@/components/layout/AppLayout";
 import { VideoCard } from "@/components/video/VideoCard";
 import { VIDEO_CATEGORIES } from "@/lib/utils";
-import { Compass } from "lucide-react";
+import { Play } from "lucide-react";
 
 function ExploreContent() {
   const searchParams = useSearchParams();
@@ -34,51 +34,48 @@ function ExploreContent() {
 
   return (
     <div>
-      <div className="flex items-center gap-3 mb-6">
-        <div className="w-10 h-10 rounded-xl bg-purple-500/10 flex items-center justify-center">
-          <Compass className="w-5 h-5 text-purple-500" />
+      <div className="mb-8">
+        <div className="flex items-center justify-between mb-6">
+          <div>
+            <h1 className="text-base font-semibold text-zinc-100 tracking-tight">Explore</h1>
+            <p className="text-xs text-zinc-600 mt-0.5">Discover content across all categories</p>
+          </div>
+          <select
+            value={sort}
+            onChange={(e) => setSort(e.target.value)}
+            className="px-3 py-1.5 rounded-md bg-zinc-900/60 border border-zinc-800/80 text-zinc-400 text-xs font-medium focus:outline-none focus:border-indigo-600/50 cursor-pointer"
+          >
+            <option value="recent">Latest</option>
+            <option value="popular">Most Popular</option>
+          </select>
         </div>
-        <div>
-          <h1 className="text-2xl font-bold text-gray-900 dark:text-white">Explore</h1>
-          <p className="text-sm text-gray-500">Discover new content</p>
-        </div>
-      </div>
 
-      <div className="flex flex-col sm:flex-row gap-3 mb-6">
-        <div className="flex gap-2 overflow-x-auto pb-1 flex-1">
+        <div className="flex gap-0 overflow-x-auto pb-px scrollbar-hide border-b border-zinc-800/60">
           {["All", ...VIDEO_CATEGORIES].map((cat) => (
             <button
               key={cat}
               onClick={() => setCategory(cat)}
-              className={`shrink-0 px-4 py-2 rounded-full text-sm font-medium transition-all ${
+              className={`shrink-0 px-4 py-2 text-[11px] font-medium tracking-wide transition-all border-b-2 -mb-px ${
                 category === cat
-                  ? "bg-purple-600 text-white shadow-lg shadow-purple-500/25"
-                  : "bg-gray-100 dark:bg-white/10 text-gray-600 dark:text-gray-300 hover:bg-gray-200 dark:hover:bg-white/20"
+                  ? "text-zinc-100 border-indigo-500"
+                  : "text-zinc-600 border-transparent hover:text-zinc-400 hover:border-zinc-700"
               }`}
             >
               {cat}
             </button>
           ))}
         </div>
-        <select
-          value={sort}
-          onChange={(e) => setSort(e.target.value)}
-          className="px-4 py-2 rounded-full bg-gray-100 dark:bg-white/10 border-none text-sm font-medium text-gray-700 dark:text-gray-300 focus:outline-none cursor-pointer shrink-0"
-        >
-          <option value="recent">Latest</option>
-          <option value="popular">Most Popular</option>
-        </select>
       </div>
 
       {loading ? (
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5">
-          {Array.from({ length: 12 }).map((_, i) => (
-            <div key={i} className="animate-pulse">
-              <div className="aspect-video rounded-xl skeleton mb-3" />
-              <div className="flex gap-3">
-                <div className="w-9 h-9 rounded-full skeleton shrink-0" />
-                <div className="flex-1 space-y-2">
-                  <div className="h-4 skeleton rounded" />
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
+          {Array.from({ length: 9 }).map((_, i) => (
+            <div key={i}>
+              <div className="aspect-video rounded-lg skeleton mb-3 border border-zinc-800/40" />
+              <div className="flex gap-2.5">
+                <div className="w-7 h-7 rounded-md skeleton shrink-0" />
+                <div className="flex-1 space-y-2 pt-0.5">
+                  <div className="h-3.5 skeleton rounded w-full" />
                   <div className="h-3 skeleton rounded w-2/3" />
                 </div>
               </div>
@@ -86,13 +83,15 @@ function ExploreContent() {
           ))}
         </div>
       ) : videos.length === 0 ? (
-        <div className="text-center py-24">
-          <Compass className="w-12 h-12 text-gray-300 dark:text-gray-600 mx-auto mb-4" />
-          <h3 className="text-lg font-semibold text-gray-500 dark:text-gray-400">No videos in this category</h3>
-          <p className="text-gray-400 text-sm mt-1">Try selecting a different category</p>
+        <div className="flex flex-col items-center justify-center py-32 text-center">
+          <div className="w-12 h-12 rounded-lg bg-zinc-900 border border-zinc-800/60 flex items-center justify-center mb-4">
+            <Play className="w-5 h-5 text-zinc-700 fill-zinc-700" />
+          </div>
+          <h3 className="text-sm font-semibold text-zinc-500 mb-1 tracking-tight">No videos in this category</h3>
+          <p className="text-zinc-700 text-xs mt-1">Try a different filter or check back later</p>
         </div>
       ) : (
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
           {videos.map((video) => (
             <VideoCard key={video.id} video={video} />
           ))}
@@ -105,7 +104,16 @@ function ExploreContent() {
 export default function ExplorePage() {
   return (
     <AppLayout>
-      <Suspense fallback={<div>Loading...</div>}>
+      <Suspense fallback={
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
+          {Array.from({ length: 9 }).map((_, i) => (
+            <div key={i}>
+              <div className="aspect-video rounded-lg skeleton mb-3" />
+              <div className="h-4 skeleton rounded w-3/4" />
+            </div>
+          ))}
+        </div>
+      }>
         <ExploreContent />
       </Suspense>
     </AppLayout>

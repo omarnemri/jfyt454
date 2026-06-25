@@ -3,7 +3,7 @@
 import { useState, useEffect } from "react";
 import { VideoCard } from "@/components/video/VideoCard";
 import { VIDEO_CATEGORIES } from "@/lib/utils";
-import { VideoIcon } from "lucide-react";
+import { Play } from "lucide-react";
 
 const ALL_CATEGORIES = ["All", ...VIDEO_CATEGORIES];
 
@@ -42,12 +42,15 @@ export function HomeFeed() {
     loadVideos(next, category);
   }
 
+  const featuredVideo = videos[0];
+  const gridVideos = videos.slice(1);
+
   return (
     <div>
       <div className="mb-8">
         <div className="flex items-baseline gap-3 mb-6">
           <h1 className="text-base font-semibold text-zinc-100 tracking-tight">Discover</h1>
-          <span className="text-zinc-600 text-xs tracking-wide">What&apos;s trending right now</span>
+          <span className="text-zinc-700 text-xs tracking-wide">What&apos;s trending right now</span>
         </div>
 
         <div className="flex gap-0 overflow-x-auto pb-px scrollbar-hide border-b border-zinc-800/60">
@@ -55,7 +58,7 @@ export function HomeFeed() {
             <button
               key={cat}
               onClick={() => setCategory(cat)}
-              className={`shrink-0 px-4 py-2 text-xs font-medium tracking-wide transition-all border-b-2 -mb-px ${
+              className={`shrink-0 px-4 py-2 text-[11px] font-medium tracking-wide transition-all border-b-2 -mb-px ${
                 category === cat
                   ? "text-zinc-100 border-indigo-500"
                   : "text-zinc-600 border-transparent hover:text-zinc-400 hover:border-zinc-700"
@@ -68,34 +71,61 @@ export function HomeFeed() {
       </div>
 
       {loading && videos.length === 0 ? (
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
-          {Array.from({ length: 12 }).map((_, i) => (
-            <VideoSkeleton key={i} />
-          ))}
+        <div>
+          <div className="aspect-video rounded-lg skeleton mb-8 border border-zinc-800/40 max-h-96" />
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
+            {Array.from({ length: 6 }).map((_, i) => (
+              <VideoSkeleton key={i} />
+            ))}
+          </div>
         </div>
       ) : videos.length === 0 ? (
-        <div className="flex flex-col items-center justify-center py-32 text-center">
+        <div className="flex flex-col items-center justify-center py-36 text-center">
           <div className="w-12 h-12 rounded-lg bg-zinc-900 border border-zinc-800/60 flex items-center justify-center mb-4">
-            <VideoIcon className="w-5 h-5 text-zinc-700" />
+            <Play className="w-5 h-5 text-zinc-700 fill-zinc-700" />
           </div>
-          <h3 className="text-sm font-semibold text-zinc-400 mb-1 tracking-tight">No videos yet</h3>
-          <p className="text-zinc-600 text-xs">
+          <h3 className="text-sm font-semibold text-zinc-500 mb-1 tracking-tight">No videos yet</h3>
+          <p className="text-zinc-700 text-xs max-w-xs">
             Be the first to upload a video in this category
           </p>
         </div>
       ) : (
         <>
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
-            {videos.map((video) => (
-              <VideoCard key={video.id} video={video} />
-            ))}
-          </div>
+          {featuredVideo && (
+            <div className="mb-10">
+              <p className="text-[9px] font-semibold text-zinc-700 uppercase tracking-[0.14em] mb-4">Featured</p>
+              <div className="grid grid-cols-1 lg:grid-cols-5 gap-8">
+                <div className="lg:col-span-3">
+                  <VideoCard video={featuredVideo} layout="featured" />
+                </div>
+                {gridVideos.slice(0, 2).length > 0 && (
+                  <div className="lg:col-span-2 space-y-6">
+                    {gridVideos.slice(0, 2).map((v) => (
+                      <VideoCard key={v.id} video={v} />
+                    ))}
+                  </div>
+                )}
+              </div>
+            </div>
+          )}
+
+          {gridVideos.slice(2).length > 0 && (
+            <div>
+              <p className="text-[9px] font-semibold text-zinc-700 uppercase tracking-[0.14em] mb-5">More Videos</p>
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
+                {gridVideos.slice(2).map((video) => (
+                  <VideoCard key={video.id} video={video} />
+                ))}
+              </div>
+            </div>
+          )}
+
           {hasMore && (
-            <div className="flex justify-center mt-12">
+            <div className="flex justify-center mt-14">
               <button
                 onClick={loadMore}
                 disabled={loading}
-                className="px-6 py-2 rounded-md bg-zinc-900 hover:bg-zinc-800 border border-zinc-800 text-zinc-400 hover:text-zinc-200 text-xs font-medium tracking-wide transition-colors disabled:opacity-40"
+                className="px-8 py-2 rounded-md bg-zinc-900/60 hover:bg-zinc-900 border border-zinc-800/80 text-zinc-500 hover:text-zinc-200 text-xs font-medium tracking-wide transition-colors disabled:opacity-40"
               >
                 {loading ? "Loading..." : "Load more"}
               </button>
@@ -112,12 +142,11 @@ function VideoSkeleton() {
     <div>
       <div className="aspect-video rounded-lg skeleton mb-3 border border-zinc-800/40" />
       <div className="flex gap-2.5">
-        <div className="w-8 h-8 rounded-md skeleton shrink-0" />
+        <div className="w-7 h-7 rounded-md skeleton shrink-0" />
         <div className="flex-1 space-y-2 pt-0.5">
           <div className="h-3.5 skeleton rounded w-full" />
           <div className="h-3.5 skeleton rounded w-4/5" />
           <div className="h-3 skeleton rounded w-2/3 mt-1" />
-          <div className="h-3 skeleton rounded w-1/2" />
         </div>
       </div>
     </div>

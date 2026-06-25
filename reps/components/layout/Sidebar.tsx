@@ -36,127 +36,137 @@ export function Sidebar({ isOpen, onClose }: SidebarProps) {
   const { user } = useAuth();
   const pathname = usePathname();
 
+  const expanded = isOpen;
+
   return (
     <>
       {isOpen && (
         <div
-          className="fixed inset-0 bg-black/70 z-30 lg:hidden backdrop-blur-sm"
+          className="fixed inset-0 bg-black/80 z-30 lg:hidden"
           onClick={onClose}
         />
       )}
       <aside
         className={cn(
-          "fixed left-0 top-14 bottom-0 z-40 bg-zinc-900/80 backdrop-blur-md border-r border-zinc-800/60 overflow-y-auto transition-all duration-300",
+          "fixed left-0 top-14 bottom-0 z-40 bg-zinc-950 border-r border-zinc-800/80 overflow-y-auto transition-all duration-200 scrollbar-hide",
           isOpen
-            ? "w-60 translate-x-0"
-            : "-translate-x-full lg:translate-x-0 lg:w-16 xl:w-60"
+            ? "w-56 translate-x-0"
+            : "-translate-x-full lg:translate-x-0 lg:w-14 xl:w-52"
         )}
       >
-        <nav className="p-2 space-y-0.5">
-          <SidebarSection>
+        <nav className="py-4">
+          <NavSection>
             {mainLinks.map((link) => (
-              <SidebarLink
+              <NavLink
                 key={link.href}
                 href={link.href}
                 label={link.label}
-                icon={<link.icon className="w-4 h-4 shrink-0" />}
+                icon={link.icon}
                 active={pathname === link.href}
-                isOpen={isOpen}
+                expanded={expanded}
                 onClick={onClose}
               />
             ))}
-          </SidebarSection>
+          </NavSection>
 
           {user && (
-            <SidebarSection title="Library" isOpen={isOpen}>
-              <SidebarLink href="/notifications" label="Notifications" icon={<Bell className="w-4 h-4 shrink-0" />} active={pathname === "/notifications"} isOpen={isOpen} onClick={onClose} />
-              <SidebarLink href="/history" label="Watch History" icon={<History className="w-4 h-4 shrink-0" />} active={pathname === "/history"} isOpen={isOpen} onClick={onClose} />
-              <SidebarLink href="/liked" label="Liked Videos" icon={<Heart className="w-4 h-4 shrink-0" />} active={pathname === "/liked"} isOpen={isOpen} onClick={onClose} />
-              <SidebarLink href="/playlists" label="Playlists" icon={<BookmarkIcon className="w-4 h-4 shrink-0" />} active={pathname === "/playlists"} isOpen={isOpen} onClick={onClose} />
-            </SidebarSection>
+            <NavSection label="Library">
+              <NavLink href="/notifications" label="Notifications" icon={Bell} active={pathname === "/notifications"} expanded={expanded} onClick={onClose} />
+              <NavLink href="/history" label="History" icon={History} active={pathname === "/history"} expanded={expanded} onClick={onClose} />
+              <NavLink href="/liked" label="Liked" icon={Heart} active={pathname === "/liked"} expanded={expanded} onClick={onClose} />
+              <NavLink href="/playlists" label="Playlists" icon={BookmarkIcon} active={pathname === "/playlists"} expanded={expanded} onClick={onClose} />
+            </NavSection>
           )}
 
           {user && (
-            <SidebarSection title="Creator" isOpen={isOpen}>
-              <SidebarLink href="/upload" label="Upload" icon={<Upload className="w-4 h-4 shrink-0" />} active={pathname === "/upload"} isOpen={isOpen} onClick={onClose} />
-              <SidebarLink href="/dashboard" label="Dashboard" icon={<BarChart3 className="w-4 h-4 shrink-0" />} active={pathname.startsWith("/dashboard")} isOpen={isOpen} onClick={onClose} />
-            </SidebarSection>
+            <NavSection label="Creator">
+              <NavLink href="/upload" label="Upload" icon={Upload} active={pathname === "/upload"} expanded={expanded} onClick={onClose} />
+              <NavLink href="/dashboard" label="Dashboard" icon={BarChart3} active={pathname.startsWith("/dashboard")} expanded={expanded} onClick={onClose} />
+            </NavSection>
           )}
 
-          <SidebarSection title="Browse" isOpen={isOpen}>
+          <NavSection label="Browse">
             {categories.map((cat) => (
-              <SidebarLink
+              <NavLink
                 key={cat.href}
                 href={cat.href}
                 label={cat.label}
-                icon={<cat.icon className="w-4 h-4 shrink-0" />}
-                active={pathname === cat.href}
-                isOpen={isOpen}
+                icon={cat.icon}
+                active={pathname + (typeof window !== "undefined" ? window.location.search : "") === cat.href}
+                expanded={expanded}
                 onClick={onClose}
               />
             ))}
-          </SidebarSection>
+          </NavSection>
 
           {(user?.role === "ADMIN" || user?.role === "MODERATOR") && (
-            <SidebarSection title="Admin" isOpen={isOpen}>
-              <SidebarLink href="/admin" label="Admin Panel" icon={<Shield className="w-4 h-4 shrink-0" />} active={pathname.startsWith("/admin")} isOpen={isOpen} onClick={onClose} />
-              <SidebarLink href="/admin/users" label="Users" icon={<Users className="w-4 h-4 shrink-0" />} active={pathname === "/admin/users"} isOpen={isOpen} onClick={onClose} />
-            </SidebarSection>
+            <NavSection label="Admin">
+              <NavLink href="/admin" label="Admin Panel" icon={Shield} active={pathname.startsWith("/admin")} expanded={expanded} onClick={onClose} />
+              <NavLink href="/admin/users" label="Users" icon={Users} active={pathname === "/admin/users"} expanded={expanded} onClick={onClose} />
+            </NavSection>
           )}
 
-          <SidebarSection>
-            <SidebarLink href="/settings" label="Settings" icon={<Settings className="w-4 h-4 shrink-0" />} active={pathname === "/settings"} isOpen={isOpen} onClick={onClose} />
-          </SidebarSection>
+          <NavSection>
+            <NavLink href="/settings" label="Settings" icon={Settings} active={pathname === "/settings"} expanded={expanded} onClick={onClose} />
+          </NavSection>
         </nav>
       </aside>
     </>
   );
 }
 
-function SidebarSection({ children, title, isOpen }: { children: React.ReactNode; title?: string; isOpen?: boolean }) {
+function NavSection({ children, label }: { children: React.ReactNode; label?: string }) {
   return (
-    <div className="pt-4 first:pt-0">
-      {title && (
-        <p className="px-3 pb-1.5 text-[9px] font-semibold text-zinc-600 uppercase tracking-[0.12em] hidden xl:block">
-          {title}
+    <div className="mb-1">
+      {label && (
+        <p className="hidden xl:block px-4 pt-4 pb-1 text-[9px] font-semibold text-zinc-700 uppercase tracking-[0.14em]">
+          {label}
         </p>
       )}
-      <div className="space-y-px">{children}</div>
-      <div className="mt-4 border-b border-zinc-800/50" />
+      {!label && <div className="h-3" />}
+      <div>{children}</div>
+      <div className="mx-4 mt-3 border-b border-zinc-800/50" />
     </div>
   );
 }
 
-function SidebarLink({
-  href, label, icon, active, isOpen, onClick,
+function NavLink({
+  href, label, icon: Icon, active, expanded, onClick,
 }: {
-  href: string; label: string; icon: React.ReactNode;
-  active: boolean; isOpen: boolean; onClick: () => void;
+  href: string; label: string; icon: React.ElementType;
+  active: boolean; expanded: boolean; onClick: () => void;
 }) {
   return (
     <Link
       href={href}
       onClick={onClick}
+      title={label}
       className={cn(
-        "relative flex items-center gap-3 px-3 py-2 rounded-md text-sm transition-all duration-150 group",
+        "relative flex items-center h-8 transition-all duration-150 group",
+        "lg:justify-center xl:justify-start",
+        expanded ? "justify-start" : "",
         active
           ? "text-zinc-100"
-          : "text-zinc-500 hover:text-zinc-300"
+          : "text-zinc-600 hover:text-zinc-300"
       )}
     >
       {active && (
-        <span className="absolute left-0 top-1/2 -translate-y-1/2 w-0.5 h-5 bg-indigo-500 rounded-r-full" />
+        <span className="absolute left-0 top-1/2 -translate-y-1/2 w-px h-5 bg-indigo-500" />
       )}
+
       <span className={cn(
-        "transition-colors",
-        active ? "text-indigo-400" : "text-zinc-500 group-hover:text-zinc-400"
+        "flex items-center justify-center shrink-0 transition-colors",
+        "w-14 lg:w-14 xl:w-14",
+        active ? "text-indigo-400" : "text-zinc-600 group-hover:text-zinc-400"
       )}>
-        {icon}
+        <Icon className="w-[15px] h-[15px]" strokeWidth={active ? 2 : 1.5} />
       </span>
+
       <span className={cn(
-        "truncate transition-all",
-        isOpen ? "block" : "xl:block hidden",
-        active ? "font-semibold" : "font-normal"
+        "text-[12px] tracking-[-0.01em] truncate pr-3 transition-all",
+        "hidden xl:block",
+        expanded ? "!block" : "",
+        active ? "font-semibold text-zinc-100" : "font-normal"
       )}>
         {label}
       </span>
