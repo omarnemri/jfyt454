@@ -1,0 +1,2 @@
+- [Prisma v7 client init](prisma-v7-init.md) — v7 requires @prisma/adapter-pg; no url in schema.prisma; use prisma.config.ts for CLI
+- [REPS platform stack](reps-stack.md) — Next.js 16 / Prisma v7 / PostgreSQL heliumdb; key quirks for this environment
