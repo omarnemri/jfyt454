@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 import { AuthProvider } from "@/context/AuthContext";
+import { ThemeProvider } from "@/context/ThemeContext";
 import { Toaster } from "react-hot-toast";
 
 const geistSans = Geist({
@@ -28,21 +29,24 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en" className={`${geistSans.variable} ${geistMono.variable} antialiased dark`} suppressHydrationWarning>
-      <body className="min-h-screen bg-gray-50 dark:bg-gray-950 text-gray-900 dark:text-white">
-        <AuthProvider>
-          {children}
-          <Toaster
-            position="bottom-right"
-            toastOptions={{
-              style: {
-                background: "#1f2937",
-                color: "#f9fafb",
-                borderRadius: "12px",
-                border: "1px solid rgba(255,255,255,0.1)",
-              },
-            }}
-          />
-        </AuthProvider>
+      <body className="min-h-screen">
+        <ThemeProvider>
+          <AuthProvider>
+            {children}
+            <Toaster
+              position="bottom-right"
+              toastOptions={{
+                style: {
+                  background: "var(--toast-bg, #18181b)",
+                  color: "var(--toast-fg, #f4f4f5)",
+                  borderRadius: "6px",
+                  border: "1px solid var(--toast-border, rgba(63,63,70,0.8))",
+                  fontSize: "13px",
+                },
+              }}
+            />
+          </AuthProvider>
+        </ThemeProvider>
       </body>
     </html>
   );

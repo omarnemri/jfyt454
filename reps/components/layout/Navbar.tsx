@@ -4,6 +4,7 @@ import { useState, useRef, useEffect } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useAuth } from "@/context/AuthContext";
+import { useTheme } from "@/context/ThemeContext";
 import { Logo } from "@/components/ui/Logo";
 import { cn, getInitials } from "@/lib/utils";
 import {
@@ -13,18 +14,12 @@ import {
 
 export function Navbar({ onMenuToggle }: { onMenuToggle: () => void }) {
   const { user, logout } = useAuth();
+  const { resolvedTheme, setTheme } = useTheme();
   const router = useRouter();
   const [searchQuery, setSearchQuery] = useState("");
   const [showDropdown, setShowDropdown] = useState(false);
-  const [isDark, setIsDark] = useState(true);
   const [notifCount] = useState(0);
   const dropdownRef = useRef<HTMLDivElement>(null);
-
-  useEffect(() => {
-    const stored = localStorage.getItem("reps-theme") || "dark";
-    setIsDark(stored === "dark");
-    document.documentElement.classList.toggle("dark", stored === "dark");
-  }, []);
 
   useEffect(() => {
     function handleClick(e: MouseEvent) {
@@ -37,10 +32,7 @@ export function Navbar({ onMenuToggle }: { onMenuToggle: () => void }) {
   }, []);
 
   const toggleTheme = () => {
-    const next = !isDark;
-    setIsDark(next);
-    localStorage.setItem("reps-theme", next ? "dark" : "light");
-    document.documentElement.classList.toggle("dark", next);
+    setTheme(resolvedTheme === "dark" ? "light" : "dark");
   };
 
   const handleSearch = (e: React.FormEvent) => {
@@ -50,12 +42,15 @@ export function Navbar({ onMenuToggle }: { onMenuToggle: () => void }) {
     }
   };
 
+  const isDark = resolvedTheme === "dark";
+
   return (
     <nav className="fixed top-0 left-0 right-0 z-50 h-14 bg-zinc-900/80 backdrop-blur-md border-b border-zinc-800/50">
       <div className="flex items-center h-full px-4 gap-4">
         <button
           onClick={onMenuToggle}
           className="p-1.5 rounded-md hover:bg-zinc-800/70 transition-colors text-zinc-500 hover:text-zinc-300"
+          aria-label="Toggle sidebar"
         >
           <Menu className="w-5 h-5" />
         </button>
@@ -80,7 +75,9 @@ export function Navbar({ onMenuToggle }: { onMenuToggle: () => void }) {
         <div className="flex items-center gap-1 shrink-0">
           <button
             onClick={toggleTheme}
+            title={isDark ? "Switch to light mode" : "Switch to dark mode"}
             className="p-1.5 rounded-md hover:bg-zinc-800/70 transition-colors text-zinc-500 hover:text-zinc-300"
+            aria-label="Toggle theme"
           >
             {isDark ? <Sun className="w-4 h-4" /> : <Moon className="w-4 h-4" />}
           </button>
