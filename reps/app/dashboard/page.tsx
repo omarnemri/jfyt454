@@ -5,11 +5,7 @@ import { AppLayout } from "@/components/layout/AppLayout";
 import { useAuth } from "@/context/AuthContext";
 import Link from "next/link";
 import { formatViews, timeAgo } from "@/lib/utils";
-import {
-  BarChart3, Eye, Heart, MessageCircle, Users, Upload,
-  Film, ArrowUpRight, CheckCircle, Clock, XCircle,
-  Play,
-} from "lucide-react";
+import { BarChart3, Eye, Heart, MessageCircle, Users, Upload, Film, ArrowUpRight, CheckCircle, Clock, XCircle, Play } from "lucide-react";
 
 export default function DashboardPage() {
   const { user } = useAuth();
@@ -18,32 +14,24 @@ export default function DashboardPage() {
 
   useEffect(() => {
     if (!user) return;
-    fetch("/api/dashboard/stats")
-      .then((r) => r.json())
-      .then((data) => { setStats(data); setLoading(false); });
+    fetch("/api/dashboard/stats").then((r) => r.json()).then((data) => { setStats(data); setLoading(false); });
   }, [user]);
 
   if (!user) {
-    return (
-      <AppLayout>
-        <div className="text-center py-24">
-          <h2 className="text-lg font-semibold text-zinc-100 tracking-tight">Sign in to access your dashboard</h2>
-        </div>
-      </AppLayout>
-    );
+    return <AppLayout><div className="text-center py-24"><h2 className="text-lg font-semibold text-zinc-100 tracking-tight">Sign in to access your dashboard</h2></div></AppLayout>;
   }
 
   const statCards = stats ? [
-    { label: "Total Views", value: formatViews(stats.totalViews), icon: Eye, change: "+12%" },
-    { label: "Total Likes", value: formatViews(stats.totalLikes), icon: Heart, change: "+8%" },
-    { label: "Comments", value: formatViews(stats.totalComments), icon: MessageCircle, change: "+5%" },
-    { label: "Subscribers", value: formatViews(stats.totalSubscribers), icon: Users, change: "+23%" },
-    { label: "Videos", value: stats.totalVideos, icon: Film, change: null },
+    { label: "Total Views",    value: formatViews(stats.totalViews),       icon: Eye,         change: "+12%" },
+    { label: "Total Likes",    value: formatViews(stats.totalLikes),       icon: Heart,       change: "+8%"  },
+    { label: "Comments",       value: formatViews(stats.totalComments),    icon: MessageCircle, change: "+5%" },
+    { label: "Subscribers",    value: formatViews(stats.totalSubscribers), icon: Users,       change: "+23%"  },
+    { label: "Videos",         value: stats.totalVideos,                   icon: Film,        change: null   },
   ] : [];
 
   const statusIcon = (status: string) => {
     if (status === "PUBLISHED") return <CheckCircle className="w-3.5 h-3.5 text-emerald-500" />;
-    if (status === "REJECTED") return <XCircle className="w-3.5 h-3.5 text-red-500" />;
+    if (status === "REJECTED")  return <XCircle className="w-3.5 h-3.5 text-red-500" />;
     return <Clock className="w-3.5 h-3.5 text-yellow-500" />;
   };
 
@@ -55,20 +43,14 @@ export default function DashboardPage() {
             <h1 className="text-lg font-semibold text-zinc-100 tracking-tight">Creator Dashboard</h1>
             <p className="text-sm text-zinc-500 mt-0.5">Welcome back, {user.displayName}</p>
           </div>
-          <Link
-            href="/upload"
-            className="flex items-center gap-2 px-4 py-2 rounded-md bg-indigo-600 hover:bg-indigo-500 text-white text-sm font-semibold tracking-wide transition-colors"
-          >
-            <Upload className="w-3.5 h-3.5" />
-            Upload Video
+          <Link href="/upload" className="flex items-center gap-2 px-4 py-2 rounded-md text-sm font-semibold tracking-wide transition-colors bg-[var(--primary)] text-[var(--primary-fg)] hover:bg-[var(--primary-hover)]">
+            <Upload className="w-3.5 h-3.5" /> Upload Video
           </Link>
         </div>
 
         {loading ? (
           <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-4 mb-8">
-            {Array.from({ length: 5 }).map((_, i) => (
-              <div key={i} className="h-24 rounded-lg skeleton" />
-            ))}
+            {Array.from({ length: 5 }).map((_, i) => <div key={i} className="h-24 rounded-lg skeleton" />)}
           </div>
         ) : (
           <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-4 mb-8">
@@ -76,12 +58,11 @@ export default function DashboardPage() {
               <div key={label} className="bg-zinc-900 rounded-lg border border-zinc-800/60 p-4">
                 <div className="flex items-center justify-between mb-3">
                   <div className="w-8 h-8 rounded-md bg-zinc-800 flex items-center justify-center">
-                    <Icon className="w-4 h-4 text-indigo-400" />
+                    <Icon className="w-4 h-4 text-zinc-400" />
                   </div>
                   {change && (
                     <span className="text-[11px] text-emerald-500 font-medium flex items-center gap-0.5">
-                      <ArrowUpRight className="w-3 h-3" />
-                      {change}
+                      <ArrowUpRight className="w-3 h-3" />{change}
                     </span>
                   )}
                 </div>
@@ -95,10 +76,9 @@ export default function DashboardPage() {
         <div className="bg-zinc-900 rounded-lg border border-zinc-800/60 overflow-hidden">
           <div className="flex items-center justify-between px-5 py-4 border-b border-zinc-800/60">
             <h2 className="text-sm font-semibold text-zinc-100 flex items-center gap-2 tracking-tight">
-              <Film className="w-4 h-4 text-indigo-400" />
-              Recent Videos
+              <Film className="w-4 h-4 text-zinc-500" /> Recent Videos
             </h2>
-            <Link href={`/channel/${user.username}`} className="text-xs text-indigo-400 hover:text-indigo-300 font-medium flex items-center gap-1 transition-colors">
+            <Link href={`/channel/${user.username}`} className="text-xs text-zinc-500 hover:text-zinc-300 font-medium flex items-center gap-1 transition-colors">
               View all <ArrowUpRight className="w-3 h-3" />
             </Link>
           </div>
@@ -119,7 +99,7 @@ export default function DashboardPage() {
             <div className="flex flex-col items-center justify-center py-16">
               <Film className="w-10 h-10 text-zinc-700 mb-3" />
               <p className="text-zinc-500 text-sm font-medium">No videos yet</p>
-              <Link href="/upload" className="mt-3 text-indigo-400 hover:text-indigo-300 text-xs transition-colors">Upload your first video</Link>
+              <Link href="/upload" className="mt-3 text-zinc-400 hover:text-zinc-300 text-xs transition-colors">Upload your first video</Link>
             </div>
           ) : (
             <div className="divide-y divide-zinc-800/50">
@@ -130,14 +110,12 @@ export default function DashboardPage() {
                       {video.thumbnailUrl ? (
                         <img src={video.thumbnailUrl} alt="" className="w-full h-full object-cover" />
                       ) : (
-                        <div className="w-full h-full flex items-center justify-center">
-                          <Play className="w-4 h-4 text-zinc-600" />
-                        </div>
+                        <div className="w-full h-full flex items-center justify-center"><Play className="w-4 h-4 text-zinc-600" /></div>
                       )}
                     </div>
                   </Link>
                   <div className="flex-1 min-w-0">
-                    <Link href={`/watch/${video.id}`} className="font-medium text-zinc-200 hover:text-indigo-400 line-clamp-1 text-sm tracking-tight transition-colors">
+                    <Link href={`/watch/${video.id}`} className="font-medium text-zinc-200 hover:text-zinc-100 line-clamp-1 text-sm tracking-tight transition-colors">
                       {video.title}
                     </Link>
                     <div className="flex items-center gap-3 text-[11px] text-zinc-600 mt-1">
@@ -150,8 +128,7 @@ export default function DashboardPage() {
                   <div className="flex items-center gap-1.5 shrink-0">
                     {statusIcon(video.status)}
                     <span className={`text-[11px] font-medium tracking-wide ${
-                      video.status === "PUBLISHED" ? "text-emerald-500" :
-                      video.status === "REJECTED" ? "text-red-500" : "text-yellow-500"
+                      video.status === "PUBLISHED" ? "text-emerald-500" : video.status === "REJECTED" ? "text-red-500" : "text-yellow-500"
                     }`}>{video.status.charAt(0) + video.status.slice(1).toLowerCase()}</span>
                   </div>
                 </div>

@@ -15,9 +15,7 @@ function ExploreContent() {
   const [category, setCategory] = useState(initialCategory);
   const [sort, setSort] = useState("recent");
 
-  useEffect(() => {
-    loadVideos();
-  }, [category, sort]);
+  useEffect(() => { loadVideos(); }, [category, sort]);
 
   async function loadVideos() {
     setLoading(true);
@@ -27,9 +25,7 @@ function ExploreContent() {
       const res = await fetch(`/api/videos?${params}`);
       const data = await res.json();
       setVideos(data.videos || []);
-    } finally {
-      setLoading(false);
-    }
+    } finally { setLoading(false); }
   }
 
   return (
@@ -40,27 +36,17 @@ function ExploreContent() {
             <h1 className="text-base font-semibold text-zinc-100 tracking-tight">Explore</h1>
             <p className="text-xs text-zinc-600 mt-0.5">Discover content across all categories</p>
           </div>
-          <select
-            value={sort}
-            onChange={(e) => setSort(e.target.value)}
-            className="px-3 py-1.5 rounded-md bg-zinc-900/60 border border-zinc-800/80 text-zinc-400 text-xs font-medium focus:outline-none focus:border-indigo-600/50 cursor-pointer"
-          >
+          <select value={sort} onChange={(e) => setSort(e.target.value)} className="px-3 py-1.5 rounded-md bg-zinc-900/60 border border-zinc-800/80 text-zinc-400 text-xs font-medium focus:outline-none focus:border-zinc-600 cursor-pointer">
             <option value="recent">Latest</option>
             <option value="popular">Most Popular</option>
           </select>
         </div>
-
         <div className="flex gap-0 overflow-x-auto pb-px scrollbar-hide border-b border-zinc-800/60">
           {["All", ...VIDEO_CATEGORIES].map((cat) => (
-            <button
-              key={cat}
-              onClick={() => setCategory(cat)}
+            <button key={cat} onClick={() => setCategory(cat)}
               className={`shrink-0 px-4 py-2 text-[11px] font-medium tracking-wide transition-all border-b-2 -mb-px ${
-                category === cat
-                  ? "text-zinc-100 border-indigo-500"
-                  : "text-zinc-600 border-transparent hover:text-zinc-400 hover:border-zinc-700"
-              }`}
-            >
+                category === cat ? "text-zinc-100 border-[var(--primary)]" : "text-zinc-600 border-transparent hover:text-zinc-400 hover:border-zinc-700"
+              }`}>
               {cat}
             </button>
           ))}
@@ -72,13 +58,7 @@ function ExploreContent() {
           {Array.from({ length: 9 }).map((_, i) => (
             <div key={i}>
               <div className="aspect-video rounded-lg skeleton mb-3 border border-zinc-800/40" />
-              <div className="flex gap-2.5">
-                <div className="w-7 h-7 rounded-md skeleton shrink-0" />
-                <div className="flex-1 space-y-2 pt-0.5">
-                  <div className="h-3.5 skeleton rounded w-full" />
-                  <div className="h-3 skeleton rounded w-2/3" />
-                </div>
-              </div>
+              <div className="flex gap-2.5"><div className="w-7 h-7 rounded-md skeleton shrink-0" /><div className="flex-1 space-y-2 pt-0.5"><div className="h-3.5 skeleton rounded w-full" /><div className="h-3 skeleton rounded w-2/3" /></div></div>
             </div>
           ))}
         </div>
@@ -92,9 +72,7 @@ function ExploreContent() {
         </div>
       ) : (
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
-          {videos.map((video) => (
-            <VideoCard key={video.id} video={video} />
-          ))}
+          {videos.map((video) => <VideoCard key={video.id} video={video} />)}
         </div>
       )}
     </div>
@@ -104,16 +82,7 @@ function ExploreContent() {
 export default function ExplorePage() {
   return (
     <AppLayout>
-      <Suspense fallback={
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
-          {Array.from({ length: 9 }).map((_, i) => (
-            <div key={i}>
-              <div className="aspect-video rounded-lg skeleton mb-3" />
-              <div className="h-4 skeleton rounded w-3/4" />
-            </div>
-          ))}
-        </div>
-      }>
+      <Suspense fallback={<div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">{Array.from({length:9}).map((_,i)=><div key={i}><div className="aspect-video rounded-lg skeleton mb-3" /><div className="h-4 skeleton rounded w-3/4" /></div>)}</div>}>
         <ExploreContent />
       </Suspense>
     </AppLayout>

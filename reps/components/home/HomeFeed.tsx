@@ -52,7 +52,6 @@ export function HomeFeed() {
           <h1 className="text-base font-semibold text-zinc-100 tracking-tight">Discover</h1>
           <span className="text-zinc-700 text-xs tracking-wide">What&apos;s trending right now</span>
         </div>
-
         <div className="flex gap-0 overflow-x-auto pb-px scrollbar-hide border-b border-zinc-800/60">
           {ALL_CATEGORIES.map((cat) => (
             <button
@@ -60,7 +59,7 @@ export function HomeFeed() {
               onClick={() => setCategory(cat)}
               className={`shrink-0 px-4 py-2 text-[11px] font-medium tracking-wide transition-all border-b-2 -mb-px ${
                 category === cat
-                  ? "text-zinc-100 border-indigo-500"
+                  ? "text-zinc-100 border-[var(--primary)]"
                   : "text-zinc-600 border-transparent hover:text-zinc-400 hover:border-zinc-700"
               }`}
             >
@@ -74,9 +73,7 @@ export function HomeFeed() {
         <div>
           <div className="aspect-video rounded-lg skeleton mb-8 border border-zinc-800/40 max-h-96" />
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
-            {Array.from({ length: 6 }).map((_, i) => (
-              <VideoSkeleton key={i} />
-            ))}
+            {Array.from({ length: 6 }).map((_, i) => <VideoSkeleton key={i} />)}
           </div>
         </div>
       ) : videos.length === 0 ? (
@@ -85,9 +82,7 @@ export function HomeFeed() {
             <Play className="w-5 h-5 text-zinc-700 fill-zinc-700" />
           </div>
           <h3 className="text-sm font-semibold text-zinc-500 mb-1 tracking-tight">No videos yet</h3>
-          <p className="text-zinc-700 text-xs max-w-xs">
-            Be the first to upload a video in this category
-          </p>
+          <p className="text-zinc-700 text-xs max-w-xs">Be the first to upload a video in this category</p>
         </div>
       ) : (
         <>
@@ -95,38 +90,26 @@ export function HomeFeed() {
             <div className="mb-10">
               <p className="text-[9px] font-semibold text-zinc-700 uppercase tracking-[0.14em] mb-4">Featured</p>
               <div className="grid grid-cols-1 lg:grid-cols-5 gap-8">
-                <div className="lg:col-span-3">
-                  <VideoCard video={featuredVideo} layout="featured" />
-                </div>
+                <div className="lg:col-span-3"><VideoCard video={featuredVideo} layout="featured" /></div>
                 {gridVideos.slice(0, 2).length > 0 && (
                   <div className="lg:col-span-2 space-y-6">
-                    {gridVideos.slice(0, 2).map((v) => (
-                      <VideoCard key={v.id} video={v} />
-                    ))}
+                    {gridVideos.slice(0, 2).map((v) => <VideoCard key={v.id} video={v} />)}
                   </div>
                 )}
               </div>
             </div>
           )}
-
           {gridVideos.slice(2).length > 0 && (
             <div>
               <p className="text-[9px] font-semibold text-zinc-700 uppercase tracking-[0.14em] mb-5">More Videos</p>
               <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
-                {gridVideos.slice(2).map((video) => (
-                  <VideoCard key={video.id} video={video} />
-                ))}
+                {gridVideos.slice(2).map((video) => <VideoCard key={video.id} video={video} />)}
               </div>
             </div>
           )}
-
           {hasMore && (
             <div className="flex justify-center mt-14">
-              <button
-                onClick={loadMore}
-                disabled={loading}
-                className="px-8 py-2 rounded-md bg-zinc-900/60 hover:bg-zinc-900 border border-zinc-800/80 text-zinc-500 hover:text-zinc-200 text-xs font-medium tracking-wide transition-colors disabled:opacity-40"
-              >
+              <button onClick={loadMore} disabled={loading} className="px-8 py-2 rounded-md bg-zinc-900/60 hover:bg-zinc-900 border border-zinc-800/80 text-zinc-500 hover:text-zinc-200 text-xs font-medium tracking-wide transition-colors disabled:opacity-40">
                 {loading ? "Loading..." : "Load more"}
               </button>
             </div>

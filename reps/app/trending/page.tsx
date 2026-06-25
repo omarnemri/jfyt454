@@ -4,16 +4,14 @@ import { useState, useEffect } from "react";
 import { AppLayout } from "@/components/layout/AppLayout";
 import { VideoCard } from "@/components/video/VideoCard";
 import { VIDEO_CATEGORIES } from "@/lib/utils";
-import { TrendingUp, Play } from "lucide-react";
+import { TrendingUp } from "lucide-react";
 
 export default function TrendingPage() {
   const [videos, setVideos] = useState<any[]>([]);
   const [loading, setLoading] = useState(true);
   const [category, setCategory] = useState("All");
 
-  useEffect(() => {
-    loadTrending();
-  }, [category]);
+  useEffect(() => { loadTrending(); }, [category]);
 
   async function loadTrending() {
     setLoading(true);
@@ -23,9 +21,7 @@ export default function TrendingPage() {
       const res = await fetch(`/api/trending?${params}`);
       const data = await res.json();
       setVideos(data.videos || []);
-    } finally {
-      setLoading(false);
-    }
+    } finally { setLoading(false); }
   }
 
   return (
@@ -36,18 +32,12 @@ export default function TrendingPage() {
             <h1 className="text-base font-semibold text-zinc-100 tracking-tight">Trending</h1>
             <span className="text-zinc-700 text-xs tracking-wide">What everyone is watching right now</span>
           </div>
-
           <div className="flex gap-0 overflow-x-auto pb-px scrollbar-hide border-b border-zinc-800/60">
             {["All", ...VIDEO_CATEGORIES].map((cat) => (
-              <button
-                key={cat}
-                onClick={() => setCategory(cat)}
+              <button key={cat} onClick={() => setCategory(cat)}
                 className={`shrink-0 px-4 py-2 text-[11px] font-medium tracking-wide transition-all border-b-2 -mb-px ${
-                  category === cat
-                    ? "text-zinc-100 border-indigo-500"
-                    : "text-zinc-600 border-transparent hover:text-zinc-400 hover:border-zinc-700"
-                }`}
-              >
+                  category === cat ? "text-zinc-100 border-[var(--primary)]" : "text-zinc-600 border-transparent hover:text-zinc-400 hover:border-zinc-700"
+                }`}>
                 {cat}
               </button>
             ))}
@@ -59,13 +49,7 @@ export default function TrendingPage() {
             {Array.from({ length: 9 }).map((_, i) => (
               <div key={i}>
                 <div className="aspect-video rounded-lg skeleton mb-3 border border-zinc-800/40" />
-                <div className="flex gap-2.5">
-                  <div className="w-7 h-7 rounded-md skeleton shrink-0" />
-                  <div className="flex-1 space-y-2 pt-0.5">
-                    <div className="h-3.5 skeleton rounded w-full" />
-                    <div className="h-3 skeleton rounded w-2/3" />
-                  </div>
-                </div>
+                <div className="flex gap-2.5"><div className="w-7 h-7 rounded-md skeleton shrink-0" /><div className="flex-1 space-y-2 pt-0.5"><div className="h-3.5 skeleton rounded w-full" /><div className="h-3 skeleton rounded w-2/3" /></div></div>
               </div>
             ))}
           </div>
@@ -85,7 +69,7 @@ export default function TrendingPage() {
                 <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
                   {videos.slice(0, 3).map((video, i) => (
                     <div key={video.id} className="relative">
-                      <span className="absolute -top-2.5 -left-2.5 z-10 w-6 h-6 bg-zinc-950 border border-zinc-800 text-zinc-400 rounded-sm flex items-center justify-center text-[10px] font-bold tracking-tighter">
+                      <span className="absolute -top-2.5 -left-2.5 z-10 w-6 h-6 bg-zinc-950 border border-zinc-800 text-zinc-500 rounded-sm flex items-center justify-center text-[10px] font-bold tracking-tighter">
                         {i + 1}
                       </span>
                       <VideoCard video={video} />
@@ -94,14 +78,11 @@ export default function TrendingPage() {
                 </div>
               </div>
             )}
-
             {videos.slice(3).length > 0 && (
               <div>
                 <p className="text-[9px] font-semibold text-zinc-700 uppercase tracking-[0.14em] mb-5">More Trending</p>
                 <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
-                  {videos.slice(3).map((video) => (
-                    <VideoCard key={video.id} video={video} />
-                  ))}
+                  {videos.slice(3).map((video) => <VideoCard key={video.id} video={video} />)}
                 </div>
               </div>
             )}

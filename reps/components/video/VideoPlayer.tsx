@@ -2,10 +2,7 @@
 
 import { useRef, useState, useEffect, useCallback } from "react";
 import { cn, formatDuration } from "@/lib/utils";
-import {
-  Play, Pause, Volume2, VolumeX, Maximize, Minimize,
-  SkipForward, SkipBack,
-} from "lucide-react";
+import { Play, Pause, Volume2, VolumeX, Maximize, Minimize, SkipForward, SkipBack } from "lucide-react";
 
 interface VideoPlayerProps {
   src: string;
@@ -30,87 +27,35 @@ export function VideoPlayer({ src, poster, title, onProgress }: VideoPlayerProps
   const showControlsTemporarily = useCallback(() => {
     setShowControls(true);
     clearTimeout(controlsTimer.current);
-    controlsTimer.current = setTimeout(() => {
-      if (playing) setShowControls(false);
-    }, 3000);
+    controlsTimer.current = setTimeout(() => { if (playing) setShowControls(false); }, 3000);
   }, [playing]);
 
   useEffect(() => {
     const video = videoRef.current;
     if (!video) return;
-
-    const handleTimeUpdate = () => {
+    const onTime = () => {
       setCurrentTime(video.currentTime);
       onProgress?.(video.currentTime);
-      if (video.buffered.length > 0) {
-        setBuffered(video.buffered.end(video.buffered.length - 1));
-      }
+      if (video.buffered.length > 0) setBuffered(video.buffered.end(video.buffered.length - 1));
     };
-    const handleDurationChange = () => setDuration(video.duration || 0);
-    const handlePlay = () => setPlaying(true);
-    const handlePause = () => setPlaying(false);
-    const handleEnded = () => setPlaying(false);
-
-    video.addEventListener("timeupdate", handleTimeUpdate);
-    video.addEventListener("durationchange", handleDurationChange);
-    video.addEventListener("play", handlePlay);
-    video.addEventListener("pause", handlePause);
-    video.addEventListener("ended", handleEnded);
-
+    const onDur = () => setDuration(video.duration || 0);
+    video.addEventListener("timeupdate", onTime);
+    video.addEventListener("durationchange", onDur);
+    video.addEventListener("play", () => setPlaying(true));
+    video.addEventListener("pause", () => setPlaying(false));
+    video.addEventListener("ended", () => setPlaying(false));
     return () => {
-      video.removeEventListener("timeupdate", handleTimeUpdate);
-      video.removeEventListener("durationchange", handleDurationChange);
-      video.removeEventListener("play", handlePlay);
-      video.removeEventListener("pause", handlePause);
-      video.removeEventListener("ended", handleEnded);
+      video.removeEventListener("timeupdate", onTime);
+      video.removeEventListener("durationchange", onDur);
     };
   }, [onProgress]);
 
-  const togglePlay = () => {
-    const video = videoRef.current;
-    if (!video) return;
-    if (playing) video.pause();
-    else video.play();
-  };
-
-  const toggleMute = () => {
-    const video = videoRef.current;
-    if (!video) return;
-    video.muted = !muted;
-    setMuted(!muted);
-  };
-
-  const handleVolumeChange = (val: number) => {
-    const video = videoRef.current;
-    if (!video) return;
-    video.volume = val;
-    setVolume(val);
-    setMuted(val === 0);
-  };
-
-  const handleSeek = (e: React.MouseEvent<HTMLDivElement>) => {
-    const video = videoRef.current;
-    if (!video) return;
-    const rect = e.currentTarget.getBoundingClientRect();
-    const pct = (e.clientX - rect.left) / rect.width;
-    video.currentTime = pct * duration;
-  };
-
-  const skip = (secs: number) => {
-    const video = videoRef.current;
-    if (!video) return;
-    video.currentTime = Math.max(0, Math.min(duration, video.currentTime + secs));
-  };
-
-  const toggleFullscreen = () => {
-    if (!document.fullscreenElement) {
-      containerRef.current?.requestFullscreen();
-      setFullscreen(true);
-    } else {
-      document.exitFullscreen();
-      setFullscreen(false);
-    }
-  };
+  const togglePlay = () => { const v = videoRef.current; if (!v) return; playing ? v.pause() : v.play(); };
+  const toggleMute = () => { const v = videoRef.current; if (!v) return; v.muted = !muted; setMuted(!muted); };
+  const handleVolumeChange = (val: number) => { const v = videoRef.current; if (!v) return; v.volume = val; setVolume(val); setMuted(val === 0); };
+  const handleSeek = (e: React.MouseEvent<HTMLDivElement>) => { const v = videoRef.current; if (!v) return; const r = e.currentTarget.getBoundingClientRect(); v.currentTime = ((e.clientX - r.left) / r.width) * duration; };
+  const skip = (s: number) => { const v = videoRef.current; if (!v) return; v.currentTime = Math.max(0, Math.min(duration, v.currentTime + s)); };
+  const toggleFullscreen = () => { if (!document.fullscreenElement) { containerRef.current?.requestFullscreen(); setFullscreen(true); } else { document.exitFullscreen(); setFullscreen(false); } };
 
   const progress = duration > 0 ? (currentTime / duration) * 100 : 0;
   const bufferedPct = duration > 0 ? (buffered / duration) * 100 : 0;
@@ -118,19 +63,12 @@ export function VideoPlayer({ src, poster, title, onProgress }: VideoPlayerProps
   return (
     <div
       ref={containerRef}
-      className="relative w-full aspect-video bg-black rounded-lg overflow-hidden group"
+      className="relative w-full aspect-video bg-black rounded-lg overflow-hidden"
       onMouseMove={showControlsTemporarily}
       onMouseLeave={() => playing && setShowControls(false)}
       onClick={togglePlay}
     >
-      <video
-        ref={videoRef}
-        src={src}
-        poster={poster}
-        className="w-full h-full"
-        playsInline
-        preload="metadata"
-      />
+      <video ref={videoRef} src={src} poster={poster} className="w-full h-full" playsInline preload="metadata" />
 
       {!playing && (
         <div className="absolute inset-0 flex items-center justify-center pointer-events-none">
@@ -141,61 +79,35 @@ export function VideoPlayer({ src, poster, title, onProgress }: VideoPlayerProps
       )}
 
       <div
-        className={cn(
-          "absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/90 via-black/40 to-transparent px-4 pt-8 pb-3 transition-opacity duration-300",
-          showControls ? "opacity-100" : "opacity-0"
-        )}
+        className={cn("absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/90 via-black/40 to-transparent px-4 pt-8 pb-3 transition-opacity duration-300", showControls ? "opacity-100" : "opacity-0")}
         onClick={(e) => e.stopPropagation()}
       >
-        <div
-          className="relative w-full h-1 bg-white/20 rounded-full cursor-pointer mb-3 group/seek"
-          onClick={handleSeek}
-        >
+        <div className="relative w-full h-1 bg-white/20 rounded-full cursor-pointer mb-3 group/seek" onClick={handleSeek}>
           <div className="absolute inset-y-0 left-0 bg-white/20 rounded-full" style={{ width: `${bufferedPct}%` }} />
-          <div
-            className="absolute inset-y-0 left-0 bg-indigo-500 rounded-full"
-            style={{ width: `${progress}%` }}
-          />
-          <div
-            className="absolute top-1/2 -translate-y-1/2 w-3 h-3 bg-white rounded-full shadow opacity-0 group-hover/seek:opacity-100 transition-opacity"
-            style={{ left: `calc(${progress}% - 6px)` }}
-          />
+          <div className="absolute inset-y-0 left-0 bg-white rounded-full" style={{ width: `${progress}%` }} />
+          <div className="absolute top-1/2 -translate-y-1/2 w-3 h-3 bg-white rounded-full shadow opacity-0 group-hover/seek:opacity-100 transition-opacity" style={{ left: `calc(${progress}% - 6px)` }} />
         </div>
 
         <div className="flex items-center justify-between">
           <div className="flex items-center gap-3">
-            <button onClick={togglePlay} className="text-white hover:text-indigo-300 transition-colors">
+            <button onClick={togglePlay} className="text-white hover:text-white/80 transition-colors">
               {playing ? <Pause className="w-4 h-4" /> : <Play className="w-4 h-4 fill-white" />}
             </button>
-            <button onClick={() => skip(-10)} className="text-white/70 hover:text-white transition-colors">
-              <SkipBack className="w-3.5 h-3.5" />
-            </button>
-            <button onClick={() => skip(10)} className="text-white/70 hover:text-white transition-colors">
-              <SkipForward className="w-3.5 h-3.5" />
-            </button>
+            <button onClick={() => skip(-10)} className="text-white/70 hover:text-white transition-colors"><SkipBack className="w-3.5 h-3.5" /></button>
+            <button onClick={() => skip(10)} className="text-white/70 hover:text-white transition-colors"><SkipForward className="w-3.5 h-3.5" /></button>
             <div className="flex items-center gap-2">
               <button onClick={toggleMute} className="text-white/70 hover:text-white transition-colors">
                 {muted || volume === 0 ? <VolumeX className="w-3.5 h-3.5" /> : <Volume2 className="w-3.5 h-3.5" />}
               </button>
-              <input
-                type="range"
-                min="0"
-                max="1"
-                step="0.05"
-                value={muted ? 0 : volume}
-                onChange={(e) => handleVolumeChange(parseFloat(e.target.value))}
-                className="w-16 h-1"
-              />
+              <input type="range" min="0" max="1" step="0.05" value={muted ? 0 : volume} onChange={(e) => handleVolumeChange(parseFloat(e.target.value))} className="w-16 h-1" />
             </div>
             <span className="text-white/70 text-[11px] font-mono tracking-wider">
               {formatDuration(Math.floor(currentTime))} / {formatDuration(Math.floor(duration))}
             </span>
           </div>
-          <div className="flex items-center gap-2">
-            <button onClick={toggleFullscreen} className="text-white/70 hover:text-white transition-colors">
-              {fullscreen ? <Minimize className="w-3.5 h-3.5" /> : <Maximize className="w-3.5 h-3.5" />}
-            </button>
-          </div>
+          <button onClick={toggleFullscreen} className="text-white/70 hover:text-white transition-colors">
+            {fullscreen ? <Minimize className="w-3.5 h-3.5" /> : <Maximize className="w-3.5 h-3.5" />}
+          </button>
         </div>
       </div>
     </div>
