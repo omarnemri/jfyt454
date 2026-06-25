@@ -40,13 +40,13 @@ export function Sidebar({ isOpen, onClose }: SidebarProps) {
     <>
       {isOpen && (
         <div
-          className="fixed inset-0 bg-black/60 z-30 lg:hidden"
+          className="fixed inset-0 bg-black/70 z-30 lg:hidden backdrop-blur-sm"
           onClick={onClose}
         />
       )}
       <aside
         className={cn(
-          "fixed left-0 top-14 bottom-0 z-40 bg-zinc-950 border-r border-zinc-800 overflow-y-auto transition-all duration-300",
+          "fixed left-0 top-14 bottom-0 z-40 bg-zinc-900/80 backdrop-blur-md border-r border-zinc-800/60 overflow-y-auto transition-all duration-300",
           isOpen
             ? "w-60 translate-x-0"
             : "-translate-x-full lg:translate-x-0 lg:w-16 xl:w-60"
@@ -115,14 +115,14 @@ export function Sidebar({ isOpen, onClose }: SidebarProps) {
 
 function SidebarSection({ children, title, isOpen }: { children: React.ReactNode; title?: string; isOpen?: boolean }) {
   return (
-    <div className="pt-3 first:pt-0">
+    <div className="pt-4 first:pt-0">
       {title && (
-        <p className="px-2 pb-1 text-[10px] font-semibold text-zinc-600 uppercase tracking-widest hidden xl:block">
+        <p className="px-3 pb-1.5 text-[9px] font-semibold text-zinc-600 uppercase tracking-[0.12em] hidden xl:block">
           {title}
         </p>
       )}
       <div className="space-y-px">{children}</div>
-      <div className="mt-3 border-b border-zinc-800/60" />
+      <div className="mt-4 border-b border-zinc-800/50" />
     </div>
   );
 }
@@ -138,19 +138,28 @@ function SidebarLink({
       href={href}
       onClick={onClick}
       className={cn(
-        "relative flex items-center gap-3 px-2 py-2 rounded-md text-sm transition-all duration-150 group",
+        "relative flex items-center gap-3 px-3 py-2 rounded-md text-sm transition-all duration-150 group",
         active
-          ? "bg-zinc-800 text-zinc-100"
-          : "text-zinc-500 hover:bg-zinc-900 hover:text-zinc-300"
+          ? "text-zinc-100"
+          : "text-zinc-500 hover:text-zinc-300"
       )}
     >
       {active && (
         <span className="absolute left-0 top-1/2 -translate-y-1/2 w-0.5 h-5 bg-indigo-500 rounded-r-full" />
       )}
-      <span className={cn(active ? "text-indigo-400" : "text-zinc-500 group-hover:text-zinc-400")}>
+      <span className={cn(
+        "transition-colors",
+        active ? "text-indigo-400" : "text-zinc-500 group-hover:text-zinc-400"
+      )}>
         {icon}
       </span>
-      <span className={cn("truncate", isOpen ? "block" : "xl:block hidden")}>{label}</span>
+      <span className={cn(
+        "truncate transition-all",
+        isOpen ? "block" : "xl:block hidden",
+        active ? "font-semibold" : "font-normal"
+      )}>
+        {label}
+      </span>
     </Link>
   );
 }

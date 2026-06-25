@@ -13,7 +13,7 @@ export function AppLayout({ children }: { children: React.ReactNode }) {
       <Navbar onMenuToggle={() => setSidebarOpen(!sidebarOpen)} />
       <Sidebar isOpen={sidebarOpen} onClose={() => setSidebarOpen(false)} />
       <main className={cn("pt-14 min-h-screen transition-all duration-300", "lg:pl-16 xl:pl-60")}>
-        <div className="p-6 md:p-8">{children}</div>
+        <div className="p-6 md:p-8 max-w-screen-2xl">{children}</div>
       </main>
     </div>
   );

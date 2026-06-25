@@ -51,11 +51,11 @@ export function Navbar({ onMenuToggle }: { onMenuToggle: () => void }) {
   };
 
   return (
-    <nav className="fixed top-0 left-0 right-0 z-50 h-14 bg-zinc-950/95 backdrop-blur-md border-b border-zinc-800">
-      <div className="flex items-center h-full px-4 gap-3">
+    <nav className="fixed top-0 left-0 right-0 z-50 h-14 bg-zinc-900/80 backdrop-blur-md border-b border-zinc-800/50">
+      <div className="flex items-center h-full px-4 gap-4">
         <button
           onClick={onMenuToggle}
-          className="p-1.5 rounded-md hover:bg-zinc-800 transition-colors text-zinc-400 hover:text-zinc-100"
+          className="p-1.5 rounded-md hover:bg-zinc-800/70 transition-colors text-zinc-500 hover:text-zinc-300"
         >
           <Menu className="w-5 h-5" />
         </button>
@@ -64,15 +64,15 @@ export function Navbar({ onMenuToggle }: { onMenuToggle: () => void }) {
           <Logo size="sm" />
         </Link>
 
-        <form onSubmit={handleSearch} className="flex-1 max-w-xl mx-auto">
+        <form onSubmit={handleSearch} className="flex-1 max-w-lg mx-auto">
           <div className="relative flex items-center">
-            <Search className="absolute left-3 w-4 h-4 text-zinc-500 pointer-events-none" />
+            <Search className="absolute left-3 w-3.5 h-3.5 text-zinc-600 pointer-events-none" />
             <input
               type="text"
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               placeholder="Search videos, creators..."
-              className="w-full h-9 pl-9 pr-4 rounded-md bg-zinc-900 border border-zinc-800 text-zinc-100 placeholder-zinc-500 focus:outline-none focus:border-indigo-600 focus:ring-1 focus:ring-indigo-600/50 text-sm transition-all"
+              className="w-full h-8 pl-9 pr-4 rounded-md bg-zinc-950 border border-zinc-800 text-zinc-100 placeholder-zinc-600 focus:outline-none focus:border-indigo-600/70 focus:ring-1 focus:ring-indigo-600/30 text-sm transition-all"
             />
           </div>
         </form>
@@ -80,7 +80,7 @@ export function Navbar({ onMenuToggle }: { onMenuToggle: () => void }) {
         <div className="flex items-center gap-1 shrink-0">
           <button
             onClick={toggleTheme}
-            className="p-1.5 rounded-md hover:bg-zinc-800 transition-colors text-zinc-400 hover:text-zinc-100"
+            className="p-1.5 rounded-md hover:bg-zinc-800/70 transition-colors text-zinc-500 hover:text-zinc-300"
           >
             {isDark ? <Sun className="w-4 h-4" /> : <Moon className="w-4 h-4" />}
           </button>
@@ -89,7 +89,7 @@ export function Navbar({ onMenuToggle }: { onMenuToggle: () => void }) {
             <>
               <Link
                 href="/upload"
-                className="hidden sm:flex items-center gap-1.5 px-3 py-1.5 rounded-md bg-indigo-600 hover:bg-indigo-500 text-white text-sm font-medium transition-colors"
+                className="hidden sm:flex items-center gap-1.5 px-3 py-1.5 rounded-md bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-semibold tracking-wide transition-colors"
               >
                 <Upload className="w-3.5 h-3.5" />
                 Upload
@@ -97,7 +97,7 @@ export function Navbar({ onMenuToggle }: { onMenuToggle: () => void }) {
 
               <Link
                 href="/notifications"
-                className="relative p-1.5 rounded-md hover:bg-zinc-800 transition-colors text-zinc-400 hover:text-zinc-100"
+                className="relative p-1.5 rounded-md hover:bg-zinc-800/70 transition-colors text-zinc-500 hover:text-zinc-300"
               >
                 <Bell className="w-4 h-4" />
                 {notifCount > 0 && (
@@ -110,7 +110,7 @@ export function Navbar({ onMenuToggle }: { onMenuToggle: () => void }) {
               <div className="relative" ref={dropdownRef}>
                 <button
                   onClick={() => setShowDropdown(!showDropdown)}
-                  className="flex items-center gap-1.5 p-1 rounded-md hover:bg-zinc-800 transition-colors"
+                  className="flex items-center gap-1.5 p-1 rounded-md hover:bg-zinc-800/70 transition-colors"
                 >
                   <div className="w-7 h-7 rounded-md bg-indigo-600 flex items-center justify-center text-white text-xs font-semibold overflow-hidden">
                     {user.avatar ? (
@@ -119,13 +119,13 @@ export function Navbar({ onMenuToggle }: { onMenuToggle: () => void }) {
                       getInitials(user.displayName)
                     )}
                   </div>
-                  <ChevronDown className="w-3.5 h-3.5 text-zinc-500 hidden sm:block" />
+                  <ChevronDown className="w-3 h-3 text-zinc-600 hidden sm:block" />
                 </button>
 
                 {showDropdown && (
-                  <div className="absolute right-0 top-10 w-52 bg-zinc-900 border border-zinc-800 rounded-lg shadow-2xl shadow-black/50 py-1 z-50">
-                    <div className="px-3 py-2.5 border-b border-zinc-800">
-                      <p className="font-semibold text-zinc-100 text-sm">{user.displayName}</p>
+                  <div className="absolute right-0 top-10 w-52 bg-zinc-900 border border-zinc-800/80 rounded-lg shadow-2xl shadow-black/60 py-1 z-50">
+                    <div className="px-3 py-2.5 border-b border-zinc-800/80">
+                      <p className="font-semibold text-zinc-100 text-sm tracking-tight">{user.displayName}</p>
                       <p className="text-zinc-500 text-xs mt-0.5">@{user.username}</p>
                     </div>
                     <div className="py-1">
@@ -135,10 +135,10 @@ export function Navbar({ onMenuToggle }: { onMenuToggle: () => void }) {
                       {(user.role === "ADMIN" || user.role === "MODERATOR") && (
                         <DropdownItem href="/admin" icon={<Shield className="w-3.5 h-3.5" />} label="Admin Panel" onClick={() => setShowDropdown(false)} />
                       )}
-                      <div className="border-t border-zinc-800 mt-1 pt-1">
+                      <div className="border-t border-zinc-800/80 mt-1 pt-1">
                         <button
                           onClick={() => { setShowDropdown(false); logout(); }}
-                          className="w-full flex items-center gap-2.5 px-3 py-2 text-red-400 hover:bg-zinc-800 transition-colors text-sm"
+                          className="w-full flex items-center gap-2.5 px-3 py-2 text-red-400/80 hover:text-red-400 hover:bg-zinc-800/60 transition-colors text-sm"
                         >
                           <LogOut className="w-3.5 h-3.5" />
                           Sign Out
@@ -153,13 +153,13 @@ export function Navbar({ onMenuToggle }: { onMenuToggle: () => void }) {
             <div className="flex items-center gap-2">
               <Link
                 href="/login"
-                className="px-3 py-1.5 rounded-md text-sm font-medium text-zinc-400 hover:text-zinc-100 hover:bg-zinc-800 transition-colors"
+                className="px-3 py-1.5 rounded-md text-sm font-medium text-zinc-500 hover:text-zinc-200 hover:bg-zinc-800/70 transition-colors"
               >
                 Sign In
               </Link>
               <Link
                 href="/register"
-                className="px-3 py-1.5 rounded-md bg-indigo-600 hover:bg-indigo-500 text-white text-sm font-medium transition-colors"
+                className="px-3 py-1.5 rounded-md bg-indigo-600 hover:bg-indigo-500 text-white text-sm font-semibold tracking-wide transition-colors"
               >
                 Get Started
               </Link>
@@ -176,7 +176,7 @@ function DropdownItem({ href, icon, label, onClick }: { href: string; icon: Reac
     <Link
       href={href}
       onClick={onClick}
-      className="flex items-center gap-2.5 px-3 py-2 text-zinc-300 hover:bg-zinc-800 hover:text-zinc-100 transition-colors text-sm"
+      className="flex items-center gap-2.5 px-3 py-2 text-zinc-400 hover:bg-zinc-800/60 hover:text-zinc-100 transition-colors text-sm"
     >
       {icon}
       {label}

@@ -34,9 +34,9 @@ export function VideoCard({ video, layout = "grid", showChannel = true }: VideoC
     return (
       <Link
         href={`/watch/${video.id}`}
-        className="flex gap-3 group hover:bg-zinc-900 p-2 rounded-md transition-colors"
+        className="flex gap-3 group hover:bg-zinc-900/60 p-2 rounded-md transition-colors"
       >
-        <div className="relative w-40 aspect-video shrink-0 rounded-md overflow-hidden bg-zinc-800">
+        <div className="relative w-40 aspect-video shrink-0 rounded-md overflow-hidden bg-zinc-900">
           {video.thumbnailUrl ? (
             <img
               src={video.thumbnailUrl}
@@ -44,18 +44,18 @@ export function VideoCard({ video, layout = "grid", showChannel = true }: VideoC
               className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
             />
           ) : (
-            <div className="w-full h-full flex items-center justify-center bg-zinc-800">
-              <Clock className="w-5 h-5 text-zinc-600" />
+            <div className="w-full h-full flex items-center justify-center bg-zinc-900">
+              <Clock className="w-5 h-5 text-zinc-700" />
             </div>
           )}
           {video.duration && (
-            <span className="absolute bottom-1 right-1 bg-black/70 text-white rounded px-1.5 py-0.5 text-[10px] font-mono leading-none">
+            <span className="absolute bottom-1 right-1 bg-black/60 backdrop-blur-sm text-zinc-200 rounded px-1.5 py-0.5 text-[10px] tracking-wider leading-none">
               {formatDuration(video.duration)}
             </span>
           )}
         </div>
         <div className="flex-1 min-w-0 py-0.5">
-          <h3 className="font-semibold text-zinc-100 text-sm leading-snug line-clamp-2 group-hover:text-indigo-400 transition-colors">
+          <h3 className="font-semibold text-zinc-100 text-sm leading-snug line-clamp-2 tracking-tight group-hover:text-indigo-400 transition-colors">
             {video.title}
           </h3>
           <p className="text-zinc-500 text-xs mt-1">
@@ -76,23 +76,37 @@ export function VideoCard({ video, layout = "grid", showChannel = true }: VideoC
   return (
     <div className="group">
       <Link href={`/watch/${video.id}`} className="block">
-        <div className="relative aspect-video rounded-lg overflow-hidden bg-zinc-800 mb-3">
-          {video.thumbnailUrl ? (
-            <img
-              src={video.thumbnailUrl}
-              alt={video.title}
-              className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
-            />
-          ) : (
-            <div className="w-full h-full flex items-center justify-center bg-zinc-800">
-              <Clock className="w-8 h-8 text-zinc-600" />
+        <div className="relative mb-3">
+          {video.thumbnailUrl && (
+            <div
+              className="absolute inset-0 rounded-lg blur-2xl opacity-0 group-hover:opacity-20 transition-opacity duration-300 scale-95 overflow-hidden"
+              aria-hidden="true"
+            >
+              <img
+                src={video.thumbnailUrl}
+                alt=""
+                className="w-full h-full object-cover"
+              />
             </div>
           )}
-          {video.duration && (
-            <span className="absolute bottom-1.5 right-1.5 bg-black/70 text-white rounded px-1.5 py-0.5 text-[10px] font-mono leading-none">
-              {formatDuration(video.duration)}
-            </span>
-          )}
+          <div className="relative aspect-video rounded-lg overflow-hidden bg-zinc-900 border border-zinc-800/50">
+            {video.thumbnailUrl ? (
+              <img
+                src={video.thumbnailUrl}
+                alt={video.title}
+                className="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-500"
+              />
+            ) : (
+              <div className="w-full h-full flex items-center justify-center bg-zinc-900">
+                <Clock className="w-8 h-8 text-zinc-700" />
+              </div>
+            )}
+            {video.duration && (
+              <span className="absolute bottom-1.5 right-1.5 bg-black/60 backdrop-blur-sm text-zinc-200 rounded px-1.5 py-0.5 text-[10px] tracking-wider leading-none">
+                {formatDuration(video.duration)}
+              </span>
+            )}
+          </div>
         </div>
       </Link>
 
@@ -104,7 +118,7 @@ export function VideoCard({ video, layout = "grid", showChannel = true }: VideoC
         )}
         <div className="flex-1 min-w-0">
           <Link href={`/watch/${video.id}`}>
-            <h3 className="font-semibold text-zinc-100 text-sm leading-snug line-clamp-2 hover:text-indigo-400 transition-colors">
+            <h3 className="font-semibold text-zinc-100 text-sm leading-snug line-clamp-2 tracking-tight hover:text-indigo-400 transition-colors">
               {video.title}
             </h3>
           </Link>
@@ -116,7 +130,7 @@ export function VideoCard({ video, layout = "grid", showChannel = true }: VideoC
               {video.author.isVerified && <CheckCircle className="w-3 h-3 text-indigo-500 shrink-0" />}
             </Link>
           )}
-          <p className="text-zinc-600 text-xs mt-0.5">
+          <p className="text-zinc-500 text-xs mt-0.5">
             {formatViews(video.views)} views · {timeAgo(displayDate)}
           </p>
         </div>

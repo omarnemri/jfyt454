@@ -46,19 +46,19 @@ export function HomeFeed() {
     <div>
       <div className="mb-8">
         <div className="flex items-baseline gap-3 mb-6">
-          <h1 className="text-lg font-semibold text-zinc-100 tracking-tight">Discover</h1>
-          <span className="text-zinc-600 text-sm">What's trending right now</span>
+          <h1 className="text-base font-semibold text-zinc-100 tracking-tight">Discover</h1>
+          <span className="text-zinc-600 text-xs tracking-wide">What&apos;s trending right now</span>
         </div>
 
-        <div className="flex gap-1 overflow-x-auto pb-1 scrollbar-hide border-b border-zinc-800">
+        <div className="flex gap-0 overflow-x-auto pb-px scrollbar-hide border-b border-zinc-800/60">
           {ALL_CATEGORIES.map((cat) => (
             <button
               key={cat}
               onClick={() => setCategory(cat)}
-              className={`shrink-0 px-4 py-2 text-sm font-medium transition-all border-b-2 -mb-px ${
+              className={`shrink-0 px-4 py-2 text-xs font-medium tracking-wide transition-all border-b-2 -mb-px ${
                 category === cat
                   ? "text-zinc-100 border-indigo-500"
-                  : "text-zinc-500 border-transparent hover:text-zinc-300 hover:border-zinc-700"
+                  : "text-zinc-600 border-transparent hover:text-zinc-400 hover:border-zinc-700"
               }`}
             >
               {cat}
@@ -75,11 +75,11 @@ export function HomeFeed() {
         </div>
       ) : videos.length === 0 ? (
         <div className="flex flex-col items-center justify-center py-32 text-center">
-          <div className="w-12 h-12 rounded-lg bg-zinc-900 border border-zinc-800 flex items-center justify-center mb-4">
-            <VideoIcon className="w-5 h-5 text-zinc-600" />
+          <div className="w-12 h-12 rounded-lg bg-zinc-900 border border-zinc-800/60 flex items-center justify-center mb-4">
+            <VideoIcon className="w-5 h-5 text-zinc-700" />
           </div>
-          <h3 className="text-sm font-semibold text-zinc-400 mb-1">No videos yet</h3>
-          <p className="text-zinc-600 text-sm">
+          <h3 className="text-sm font-semibold text-zinc-400 mb-1 tracking-tight">No videos yet</h3>
+          <p className="text-zinc-600 text-xs">
             Be the first to upload a video in this category
           </p>
         </div>
@@ -91,11 +91,11 @@ export function HomeFeed() {
             ))}
           </div>
           {hasMore && (
-            <div className="flex justify-center mt-10">
+            <div className="flex justify-center mt-12">
               <button
                 onClick={loadMore}
                 disabled={loading}
-                className="px-6 py-2 rounded-md bg-zinc-800 hover:bg-zinc-700 border border-zinc-700 text-zinc-300 text-sm font-medium transition-colors disabled:opacity-40"
+                className="px-6 py-2 rounded-md bg-zinc-900 hover:bg-zinc-800 border border-zinc-800 text-zinc-400 hover:text-zinc-200 text-xs font-medium tracking-wide transition-colors disabled:opacity-40"
               >
                 {loading ? "Loading..." : "Load more"}
               </button>
@@ -110,7 +110,7 @@ export function HomeFeed() {
 function VideoSkeleton() {
   return (
     <div>
-      <div className="aspect-video rounded-lg skeleton mb-3" />
+      <div className="aspect-video rounded-lg skeleton mb-3 border border-zinc-800/40" />
       <div className="flex gap-2.5">
         <div className="w-8 h-8 rounded-md skeleton shrink-0" />
         <div className="flex-1 space-y-2 pt-0.5">
