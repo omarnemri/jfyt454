@@ -4,7 +4,7 @@ import { useRef, useState, useEffect, useCallback } from "react";
 import { cn, formatDuration } from "@/lib/utils";
 import {
   Play, Pause, Volume2, VolumeX, Maximize, Minimize,
-  Settings, SkipForward, SkipBack,
+  SkipForward, SkipBack,
 } from "lucide-react";
 
 interface VideoPlayerProps {
@@ -118,7 +118,7 @@ export function VideoPlayer({ src, poster, title, onProgress }: VideoPlayerProps
   return (
     <div
       ref={containerRef}
-      className="relative w-full aspect-video bg-black rounded-xl overflow-hidden group"
+      className="relative w-full aspect-video bg-black rounded-lg overflow-hidden group"
       onMouseMove={showControlsTemporarily}
       onMouseLeave={() => playing && setShowControls(false)}
       onClick={togglePlay}
@@ -134,48 +134,48 @@ export function VideoPlayer({ src, poster, title, onProgress }: VideoPlayerProps
 
       {!playing && (
         <div className="absolute inset-0 flex items-center justify-center pointer-events-none">
-          <div className="w-16 h-16 bg-black/60 backdrop-blur-sm rounded-full flex items-center justify-center">
-            <Play className="w-7 h-7 text-white fill-white ml-1" />
+          <div className="w-14 h-14 bg-black/50 backdrop-blur-sm rounded-lg flex items-center justify-center">
+            <Play className="w-6 h-6 text-white fill-white ml-0.5" />
           </div>
         </div>
       )}
 
       <div
         className={cn(
-          "absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/90 via-black/40 to-transparent p-4 transition-opacity duration-300",
+          "absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/90 via-black/40 to-transparent px-4 pt-8 pb-3 transition-opacity duration-300",
           showControls ? "opacity-100" : "opacity-0"
         )}
         onClick={(e) => e.stopPropagation()}
       >
         <div
-          className="relative w-full h-1.5 bg-white/20 rounded-full cursor-pointer mb-4 group/seek"
+          className="relative w-full h-1 bg-white/20 rounded-full cursor-pointer mb-3 group/seek"
           onClick={handleSeek}
         >
-          <div className="absolute inset-y-0 left-0 bg-white/30 rounded-full" style={{ width: `${bufferedPct}%` }} />
+          <div className="absolute inset-y-0 left-0 bg-white/20 rounded-full" style={{ width: `${bufferedPct}%` }} />
           <div
-            className="absolute inset-y-0 left-0 bg-indigo-500 rounded-full group-hover/seek:bg-indigo-400 transition-colors"
+            className="absolute inset-y-0 left-0 bg-indigo-500 rounded-full"
             style={{ width: `${progress}%` }}
           />
           <div
-            className="absolute top-1/2 -translate-y-1/2 w-4 h-4 bg-white rounded-full shadow opacity-0 group-hover/seek:opacity-100 transition-opacity"
-            style={{ left: `calc(${progress}% - 8px)` }}
+            className="absolute top-1/2 -translate-y-1/2 w-3 h-3 bg-white rounded-full shadow opacity-0 group-hover/seek:opacity-100 transition-opacity"
+            style={{ left: `calc(${progress}% - 6px)` }}
           />
         </div>
 
         <div className="flex items-center justify-between">
           <div className="flex items-center gap-3">
-            <button onClick={togglePlay} className="text-white hover:text-indigo-400 transition-colors">
-              {playing ? <Pause className="w-5 h-5" /> : <Play className="w-5 h-5 fill-white" />}
+            <button onClick={togglePlay} className="text-white hover:text-indigo-300 transition-colors">
+              {playing ? <Pause className="w-4 h-4" /> : <Play className="w-4 h-4 fill-white" />}
             </button>
-            <button onClick={() => skip(-10)} className="text-white hover:text-indigo-400 transition-colors">
-              <SkipBack className="w-4 h-4" />
+            <button onClick={() => skip(-10)} className="text-white/70 hover:text-white transition-colors">
+              <SkipBack className="w-3.5 h-3.5" />
             </button>
-            <button onClick={() => skip(10)} className="text-white hover:text-indigo-400 transition-colors">
-              <SkipForward className="w-4 h-4" />
+            <button onClick={() => skip(10)} className="text-white/70 hover:text-white transition-colors">
+              <SkipForward className="w-3.5 h-3.5" />
             </button>
             <div className="flex items-center gap-2">
-              <button onClick={toggleMute} className="text-white hover:text-indigo-400 transition-colors">
-                {muted || volume === 0 ? <VolumeX className="w-4 h-4" /> : <Volume2 className="w-4 h-4" />}
+              <button onClick={toggleMute} className="text-white/70 hover:text-white transition-colors">
+                {muted || volume === 0 ? <VolumeX className="w-3.5 h-3.5" /> : <Volume2 className="w-3.5 h-3.5" />}
               </button>
               <input
                 type="range"
@@ -184,16 +184,16 @@ export function VideoPlayer({ src, poster, title, onProgress }: VideoPlayerProps
                 step="0.05"
                 value={muted ? 0 : volume}
                 onChange={(e) => handleVolumeChange(parseFloat(e.target.value))}
-                className="w-20 h-1 accent-indigo-500"
+                className="w-16 h-1"
               />
             </div>
-            <span className="text-white text-xs font-mono">
+            <span className="text-white/70 text-[11px] font-mono tracking-wider">
               {formatDuration(Math.floor(currentTime))} / {formatDuration(Math.floor(duration))}
             </span>
           </div>
           <div className="flex items-center gap-2">
-            <button onClick={toggleFullscreen} className="text-white hover:text-indigo-400 transition-colors">
-              {fullscreen ? <Minimize className="w-4 h-4" /> : <Maximize className="w-4 h-4" />}
+            <button onClick={toggleFullscreen} className="text-white/70 hover:text-white transition-colors">
+              {fullscreen ? <Minimize className="w-3.5 h-3.5" /> : <Maximize className="w-3.5 h-3.5" />}
             </button>
           </div>
         </div>

@@ -5,7 +5,7 @@ import { AppLayout } from "@/components/layout/AppLayout";
 import { useAuth } from "@/context/AuthContext";
 import { getInitials } from "@/lib/utils";
 import toast from "react-hot-toast";
-import { Settings, User, Camera, Save, Loader } from "lucide-react";
+import { User, Camera, Save, Loader } from "lucide-react";
 
 export default function SettingsPage() {
   const { user, refreshUser } = useAuth();
@@ -47,49 +47,48 @@ export default function SettingsPage() {
     return (
       <AppLayout>
         <div className="text-center py-24">
-          <h2 className="text-2xl font-bold">Sign in to access settings</h2>
+          <h2 className="text-lg font-semibold text-zinc-100 tracking-tight">Sign in to access settings</h2>
         </div>
       </AppLayout>
     );
   }
 
+  const inputCls = "w-full px-3 py-2 rounded-md bg-zinc-950 border border-zinc-800 text-zinc-100 placeholder-zinc-600 focus:outline-none focus:border-indigo-600 focus:ring-1 focus:ring-indigo-600/40 text-sm transition-all";
+  const labelCls = "block text-[11px] font-medium text-zinc-500 mb-1.5 uppercase tracking-wide";
+
   return (
     <AppLayout>
       <div className="max-w-2xl mx-auto">
-        <div className="flex items-center gap-3 mb-8">
-          <div className="w-10 h-10 rounded-xl bg-gray-100 dark:bg-white/10 flex items-center justify-center">
-            <Settings className="w-5 h-5 text-gray-500" />
-          </div>
-          <h1 className="text-2xl font-bold text-gray-900 dark:text-white">Settings</h1>
+        <div className="mb-8">
+          <h1 className="text-lg font-semibold text-zinc-100 tracking-tight">Settings</h1>
+          <p className="text-sm text-zinc-500 mt-0.5">Manage your account and profile</p>
         </div>
 
-        <div className="flex gap-1 border-b border-gray-200 dark:border-white/10 mb-8">
-          {[
-            { key: "profile", label: "Profile", icon: User },
-          ].map(({ key, label, icon: Icon }) => (
+        <div className="flex gap-0 border-b border-zinc-800/60 mb-8">
+          {[{ key: "profile", label: "Profile", icon: User }].map(({ key, label, icon: Icon }) => (
             <button
               key={key}
               onClick={() => setTab(key)}
-              className={`flex items-center gap-2 px-5 py-3 text-sm font-medium border-b-2 transition-colors ${
+              className={`flex items-center gap-2 px-4 py-2.5 text-xs font-medium tracking-wide border-b-2 transition-colors ${
                 tab === key
-                  ? "border-indigo-500 text-indigo-600 dark:text-indigo-400"
-                  : "border-transparent text-gray-500 hover:text-gray-900 dark:hover:text-white"
+                  ? "border-indigo-500 text-zinc-100"
+                  : "border-transparent text-zinc-500 hover:text-zinc-300"
               }`}
             >
-              <Icon className="w-4 h-4" />
+              <Icon className="w-3.5 h-3.5" />
               {label}
             </button>
           ))}
         </div>
 
-        <form onSubmit={handleSave} className="space-y-6">
-          <div className="bg-white dark:bg-white/5 rounded-xl border border-gray-200 dark:border-white/10 p-6">
-            <h2 className="font-semibold text-gray-900 dark:text-white mb-4 flex items-center gap-2">
-              <Camera className="w-4 h-4 text-indigo-500" />
+        <form onSubmit={handleSave} className="space-y-4">
+          <div className="bg-zinc-900 border border-zinc-800/60 rounded-lg p-5">
+            <h2 className="text-sm font-semibold text-zinc-100 mb-4 flex items-center gap-2 tracking-tight">
+              <Camera className="w-4 h-4 text-indigo-400" />
               Profile Picture
             </h2>
-            <div className="flex items-center gap-6">
-              <div className="w-20 h-20 rounded-full bg-gradient-to-br from-indigo-500 to-purple-600 flex items-center justify-center text-white text-2xl font-bold overflow-hidden">
+            <div className="flex items-center gap-4">
+              <div className="w-14 h-14 rounded-md bg-indigo-600 flex items-center justify-center text-white text-lg font-semibold overflow-hidden shrink-0">
                 {form.avatar ? (
                   <img src={form.avatar} alt="" className="w-full h-full object-cover" />
                 ) : (
@@ -97,68 +96,68 @@ export default function SettingsPage() {
                 )}
               </div>
               <div className="flex-1">
-                <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">Avatar URL</label>
+                <label className={labelCls}>Avatar URL</label>
                 <input
                   type="url"
                   value={form.avatar}
                   onChange={update("avatar")}
                   placeholder="https://example.com/avatar.jpg"
-                  className="w-full px-4 py-2.5 rounded-xl bg-gray-50 dark:bg-white/5 border border-gray-200 dark:border-white/10 text-gray-900 dark:text-white placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-indigo-500 text-sm"
+                  className={inputCls}
                 />
               </div>
             </div>
           </div>
 
-          <div className="bg-white dark:bg-white/5 rounded-xl border border-gray-200 dark:border-white/10 p-6 space-y-5">
-            <h2 className="font-semibold text-gray-900 dark:text-white flex items-center gap-2">
-              <User className="w-4 h-4 text-indigo-500" />
+          <div className="bg-zinc-900 border border-zinc-800/60 rounded-lg p-5 space-y-4">
+            <h2 className="text-sm font-semibold text-zinc-100 flex items-center gap-2 tracking-tight">
+              <User className="w-4 h-4 text-indigo-400" />
               Profile Info
             </h2>
 
             <div>
-              <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">Username</label>
+              <label className={labelCls}>Username</label>
               <input
                 type="text"
                 value={user.username}
                 disabled
-                className="w-full px-4 py-2.5 rounded-xl bg-gray-100 dark:bg-white/10 border border-transparent text-gray-500 text-sm cursor-not-allowed"
+                className="w-full px-3 py-2 rounded-md bg-zinc-800/50 border border-zinc-800 text-zinc-600 text-sm cursor-not-allowed"
               />
-              <p className="text-xs text-gray-400 mt-1">Username cannot be changed</p>
+              <p className="text-[11px] text-zinc-700 mt-1">Username cannot be changed</p>
             </div>
 
             <div>
-              <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">Display Name</label>
+              <label className={labelCls}>Display Name</label>
               <input
                 type="text"
                 value={form.displayName}
                 onChange={update("displayName")}
                 placeholder="Your display name"
                 maxLength={50}
-                className="w-full px-4 py-2.5 rounded-xl bg-gray-50 dark:bg-white/5 border border-gray-200 dark:border-white/10 text-gray-900 dark:text-white placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-indigo-500 text-sm"
+                className={inputCls}
               />
             </div>
 
             <div>
-              <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">Bio</label>
+              <label className={labelCls}>Bio</label>
               <textarea
                 value={form.bio}
                 onChange={update("bio")}
                 placeholder="Tell the world about yourself..."
                 rows={3}
                 maxLength={500}
-                className="w-full px-4 py-2.5 rounded-xl bg-gray-50 dark:bg-white/5 border border-gray-200 dark:border-white/10 text-gray-900 dark:text-white placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-indigo-500 text-sm resize-none"
+                className={inputCls + " resize-none"}
               />
-              <p className="text-xs text-gray-400 mt-1">{form.bio.length}/500</p>
+              <p className="text-[11px] text-zinc-700 mt-1">{form.bio.length}/500</p>
             </div>
 
             <div>
-              <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">Banner URL</label>
+              <label className={labelCls}>Banner URL</label>
               <input
                 type="url"
                 value={form.banner}
                 onChange={update("banner")}
                 placeholder="https://example.com/banner.jpg"
-                className="w-full px-4 py-2.5 rounded-xl bg-gray-50 dark:bg-white/5 border border-gray-200 dark:border-white/10 text-gray-900 dark:text-white placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-indigo-500 text-sm"
+                className={inputCls}
               />
             </div>
           </div>
@@ -166,7 +165,7 @@ export default function SettingsPage() {
           <button
             type="submit"
             disabled={saving}
-            className="w-full py-3 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-semibold transition-all flex items-center justify-center gap-2 disabled:opacity-50"
+            className="w-full py-2.5 rounded-md bg-indigo-600 hover:bg-indigo-500 text-white text-sm font-semibold tracking-wide transition-colors flex items-center justify-center gap-2 disabled:opacity-50"
           >
             {saving ? <Loader className="w-4 h-4 animate-spin" /> : <Save className="w-4 h-4" />}
             {saving ? "Saving..." : "Save Changes"}

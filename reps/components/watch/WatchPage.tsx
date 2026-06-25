@@ -84,16 +84,15 @@ export function WatchPage({ videoId }: { videoId: string }) {
   }
 
   function handleShare() {
-    const url = window.location.href;
-    navigator.clipboard?.writeText(url);
+    navigator.clipboard?.writeText(window.location.href);
     toast.success("Link copied to clipboard!");
   }
 
   if (loading) {
     return (
       <div className="max-w-7xl mx-auto">
-        <div className="aspect-video rounded-xl skeleton mb-4" />
-        <div className="h-8 skeleton rounded w-3/4 mb-3" />
+        <div className="aspect-video rounded-lg skeleton mb-4" />
+        <div className="h-6 skeleton rounded w-3/4 mb-3" />
         <div className="h-4 skeleton rounded w-1/2" />
       </div>
     );
@@ -102,9 +101,9 @@ export function WatchPage({ videoId }: { videoId: string }) {
   if (!video) {
     return (
       <div className="max-w-7xl mx-auto text-center py-24">
-        <h2 className="text-2xl font-bold text-gray-900 dark:text-white mb-2">Video not found</h2>
-        <p className="text-gray-500 mb-4">This video may have been removed or is unavailable.</p>
-        <Link href="/" className="px-6 py-2 bg-indigo-600 text-white rounded-full hover:bg-indigo-700 transition-colors">
+        <h2 className="text-lg font-semibold text-zinc-100 mb-2 tracking-tight">Video not found</h2>
+        <p className="text-zinc-500 text-sm mb-6">This video may have been removed or is unavailable.</p>
+        <Link href="/" className="px-4 py-2 bg-indigo-600 hover:bg-indigo-500 text-white text-sm font-semibold rounded-md transition-colors">
           Go Home
         </Link>
       </div>
@@ -115,80 +114,80 @@ export function WatchPage({ videoId }: { videoId: string }) {
 
   return (
     <div className="max-w-7xl mx-auto">
-      <div className="flex flex-col xl:flex-row gap-6">
+      <div className="flex flex-col xl:flex-row gap-8">
         <div className="flex-1 min-w-0">
           {video.videoUrl ? (
             <VideoPlayer src={video.videoUrl} poster={video.thumbnailUrl} title={video.title} />
           ) : (
-            <div className="aspect-video rounded-xl bg-gray-200 dark:bg-gray-800 flex items-center justify-center">
-              <p className="text-gray-400">Video processing...</p>
+            <div className="aspect-video rounded-lg bg-zinc-900 border border-zinc-800/60 flex items-center justify-center">
+              <p className="text-zinc-600 text-sm">Video processing...</p>
             </div>
           )}
 
           <div className="mt-4">
-            <h1 className="text-xl md:text-2xl font-bold text-gray-900 dark:text-white leading-tight">
+            <h1 className="text-lg font-semibold text-zinc-100 leading-snug tracking-tight">
               {video.title}
             </h1>
 
-            <div className="flex flex-wrap items-center justify-between gap-4 mt-3">
-              <div className="flex items-center gap-4 text-sm text-gray-500 dark:text-gray-400">
+            <div className="flex flex-wrap items-center justify-between gap-4 mt-3 pt-3 border-t border-zinc-800/60">
+              <div className="flex items-center gap-4 text-xs text-zinc-500">
                 <span className="flex items-center gap-1.5">
-                  <Eye className="w-4 h-4" />
+                  <Eye className="w-3.5 h-3.5" />
                   {formatViews(video.views)} views
                 </span>
                 <span className="flex items-center gap-1.5">
-                  <Calendar className="w-4 h-4" />
+                  <Calendar className="w-3.5 h-3.5" />
                   {timeAgo(displayDate)}
                 </span>
                 {video.category && (
                   <span className="flex items-center gap-1.5">
-                    <Tag className="w-4 h-4" />
+                    <Tag className="w-3.5 h-3.5" />
                     {video.category}
                   </span>
                 )}
               </div>
 
               <div className="flex items-center gap-2">
-                <div className="flex items-center bg-gray-100 dark:bg-white/10 rounded-full overflow-hidden">
+                <div className="flex items-center bg-zinc-900 border border-zinc-800 rounded-md overflow-hidden">
                   <button
                     onClick={() => handleLike("LIKE")}
-                    className={`flex items-center gap-2 px-4 py-2 text-sm font-medium transition-colors hover:bg-gray-200 dark:hover:bg-white/20 ${
-                      userLike === "LIKE" ? "text-indigo-600 dark:text-indigo-400" : "text-gray-700 dark:text-gray-200"
+                    className={`flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium transition-colors hover:bg-zinc-800 ${
+                      userLike === "LIKE" ? "text-indigo-400" : "text-zinc-400"
                     }`}
                   >
-                    <ThumbsUp className="w-4 h-4" />
+                    <ThumbsUp className="w-3.5 h-3.5" />
                     {likes > 0 && <span>{formatViews(likes)}</span>}
                   </button>
-                  <div className="w-px h-6 bg-gray-200 dark:bg-white/20" />
+                  <div className="w-px h-5 bg-zinc-800" />
                   <button
                     onClick={() => handleLike("DISLIKE")}
-                    className={`flex items-center gap-2 px-4 py-2 text-sm font-medium transition-colors hover:bg-gray-200 dark:hover:bg-white/20 ${
-                      userLike === "DISLIKE" ? "text-red-500" : "text-gray-700 dark:text-gray-200"
+                    className={`flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium transition-colors hover:bg-zinc-800 ${
+                      userLike === "DISLIKE" ? "text-red-400" : "text-zinc-400"
                     }`}
                   >
-                    <ThumbsDown className="w-4 h-4" />
+                    <ThumbsDown className="w-3.5 h-3.5" />
                   </button>
                 </div>
 
                 <button
                   onClick={handleShare}
-                  className="flex items-center gap-2 px-4 py-2 rounded-full bg-gray-100 dark:bg-white/10 hover:bg-gray-200 dark:hover:bg-white/20 text-sm font-medium text-gray-700 dark:text-gray-200 transition-colors"
+                  className="flex items-center gap-1.5 px-3 py-1.5 rounded-md bg-zinc-900 border border-zinc-800 hover:bg-zinc-800 text-xs font-medium text-zinc-400 hover:text-zinc-200 transition-colors"
                 >
-                  <Share2 className="w-4 h-4" />
+                  <Share2 className="w-3.5 h-3.5" />
                   Share
                 </button>
 
-                <button className="p-2 rounded-full hover:bg-gray-100 dark:hover:bg-white/10 text-gray-400 transition-colors">
-                  <Flag className="w-4 h-4" />
+                <button className="p-1.5 rounded-md hover:bg-zinc-800 text-zinc-600 hover:text-zinc-400 transition-colors">
+                  <Flag className="w-3.5 h-3.5" />
                 </button>
               </div>
             </div>
           </div>
 
-          <div className="mt-4 p-4 bg-gray-50 dark:bg-white/5 rounded-xl">
+          <div className="mt-4 p-4 bg-zinc-900 border border-zinc-800/60 rounded-lg">
             <div className="flex items-center justify-between gap-4">
               <Link href={`/channel/${video.author.username}`} className="flex items-center gap-3">
-                <div className="w-11 h-11 rounded-full bg-gradient-to-br from-indigo-500 to-purple-600 flex items-center justify-center text-white font-bold overflow-hidden">
+                <div className="w-9 h-9 rounded-md bg-indigo-600 flex items-center justify-center text-white font-semibold text-sm overflow-hidden shrink-0">
                   {video.author.avatar ? (
                     <img src={video.author.avatar} alt="" className="w-full h-full object-cover" />
                   ) : (
@@ -197,10 +196,10 @@ export function WatchPage({ videoId }: { videoId: string }) {
                 </div>
                 <div>
                   <div className="flex items-center gap-1.5">
-                    <span className="font-semibold text-gray-900 dark:text-white">{video.author.displayName}</span>
-                    {video.author.isVerified && <CheckCircle className="w-4 h-4 text-indigo-500" />}
+                    <span className="font-semibold text-zinc-100 text-sm tracking-tight">{video.author.displayName}</span>
+                    {video.author.isVerified && <CheckCircle className="w-3.5 h-3.5 text-indigo-500" />}
                   </div>
-                  <p className="text-sm text-gray-500">
+                  <p className="text-xs text-zinc-500 mt-0.5">
                     {formatSubscribers(video.author._count.subscribers)} subscribers
                   </p>
                 </div>
@@ -208,34 +207,34 @@ export function WatchPage({ videoId }: { videoId: string }) {
 
               <button
                 onClick={handleSubscribe}
-                className={`flex items-center gap-2 px-5 py-2.5 rounded-full text-sm font-semibold transition-all ${
+                className={`flex items-center gap-1.5 px-4 py-1.5 rounded-md text-xs font-semibold tracking-wide transition-colors ${
                   isSubscribed
-                    ? "bg-gray-200 dark:bg-white/20 text-gray-700 dark:text-gray-200 hover:bg-red-100 dark:hover:bg-red-500/20 hover:text-red-600"
-                    : "bg-indigo-600 hover:bg-indigo-700 text-white shadow-lg shadow-indigo-500/25"
+                    ? "bg-zinc-800 text-zinc-400 hover:bg-zinc-700 border border-zinc-700"
+                    : "bg-indigo-600 hover:bg-indigo-500 text-white"
                 }`}
               >
-                <Bell className="w-4 h-4" />
+                <Bell className="w-3.5 h-3.5" />
                 {isSubscribed ? "Subscribed" : "Subscribe"}
               </button>
             </div>
 
             {video.description && (
-              <div className="mt-3 pt-3 border-t border-gray-200 dark:border-white/10">
-                <p className={`text-sm text-gray-600 dark:text-gray-300 leading-relaxed whitespace-pre-wrap ${!showFullDesc ? "line-clamp-3" : ""}`}>
+              <div className="mt-3 pt-3 border-t border-zinc-800/60">
+                <p className={`text-sm text-zinc-400 leading-relaxed whitespace-pre-wrap ${!showFullDesc ? "line-clamp-3" : ""}`}>
                   {video.description}
                 </p>
                 {video.description.length > 200 && (
                   <button
                     onClick={() => setShowFullDesc(!showFullDesc)}
-                    className="mt-1 text-sm font-medium text-indigo-500 hover:underline"
+                    className="mt-1.5 text-xs font-medium text-indigo-400 hover:text-indigo-300 transition-colors"
                   >
                     {showFullDesc ? "Show less" : "Show more"}
                   </button>
                 )}
                 {video.tags?.length > 0 && (
-                  <div className="flex flex-wrap gap-2 mt-3">
+                  <div className="flex flex-wrap gap-1.5 mt-3">
                     {video.tags.map((tag: string) => (
-                      <span key={tag} className="px-2.5 py-1 bg-indigo-50 dark:bg-indigo-500/10 text-indigo-600 dark:text-indigo-400 text-xs rounded-full">
+                      <span key={tag} className="px-2 py-0.5 bg-zinc-800 text-zinc-400 text-[11px] rounded tracking-wide">
                         #{tag}
                       </span>
                     ))}
@@ -250,8 +249,8 @@ export function WatchPage({ videoId }: { videoId: string }) {
           )}
         </div>
 
-        <div className="xl:w-96 shrink-0">
-          <h3 className="text-sm font-semibold text-gray-500 dark:text-gray-400 uppercase tracking-wider mb-3">Up Next</h3>
+        <div className="xl:w-80 shrink-0">
+          <p className="text-[10px] font-semibold text-zinc-600 uppercase tracking-[0.12em] mb-3">Up Next</p>
           <div className="space-y-2">
             {relatedVideos
               .filter((v) => v.id !== videoId)
